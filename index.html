@@ -337,6 +337,69 @@ button[disabled] { opacity: 0.45; }
 @keyframes turn { 40%, 70% { transform: rotate(-90deg); } }
 #rotate button { font-size: 18px; margin-top: 18px; }
 
+/* ---------- music room, free choice, Epic Quests, grown-ups menu ---------- */
+#hEpic { left: calc(var(--u) * 5); top: calc(var(--u) * 29); background: #8A5A12; }
+#hEpic.glow { animation: glowp 1.6s ease-in-out infinite; }
+.tin { -webkit-user-select: text; user-select: text; font-family: var(--font); font-size: calc(var(--u) * 7); color: var(--ink); background: #FFFDF4; border: 0; border-radius: calc(var(--u) * 2);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.75) var(--plum); padding: calc(var(--u) * 2) calc(var(--u) * 3); width: 100%; box-sizing: border-box; resize: none; outline: none; }
+.tin:focus { box-shadow: inset 0 0 0 calc(var(--u) * 1.2) var(--pumpkin); }
+.tin.num { width: calc(var(--u) * 26); text-align: center; flex: none; }
+.card.practice { background: linear-gradient(#F6EEF6, #EADCEC); }
+.card.practice .qkicker, .card.free.music .qkicker { color: #7A3A80; }
+.prow2 { display: flex; gap: calc(var(--u) * 3); justify-content: center; flex-wrap: wrap; }
+.pclock { font-family: var(--pixel); font-size: calc(var(--u) * 26); line-height: 1; font-weight: 700; color: var(--plum); font-variant-numeric: tabular-nums; }
+.pclock.ring { color: var(--pumpkin); animation: breathe 0.8s ease-in-out infinite; }
+.pbar { width: calc(var(--u) * 160); height: calc(var(--u) * 5); background: #E2D6C0; border-radius: calc(var(--u) * 2.5); box-shadow: 0 0 0 calc(var(--u) * 0.5) var(--ink); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: #6F9A45; }
+.bown { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2); font-size: calc(var(--u) * 5.5); font-weight: 700; color: var(--plum); background: #F2E4F0; border: 0;
+  border-radius: calc(var(--u) * 2.5); padding: calc(var(--u) * 2) calc(var(--u) * 6); box-shadow: 0 0 0 calc(var(--u) * 0.6) var(--plum); }
+.bown.used { background: transparent; box-shadow: none; color: #5E8A3A; }
+.bown:active { transform: translateY(calc(var(--u) * 1)); }
+.card.free { width: calc(var(--u) * 210); }
+.card.free .qbtns { justify-content: flex-start; }
+.big[disabled] { filter: saturate(0.2); opacity: 0.55; }
+.card.epic { width: calc(var(--u) * 220); display: grid; justify-items: center; text-align: center; gap: calc(var(--u) * 2); background: linear-gradient(#FFF6D8, #F6DC8C); }
+.card.epic h2, .card.epic p { margin: 0; }
+.card.epic .qkicker { color: #8A5A12; margin: 0; }
+.eprize { display: flex; align-items: center; gap: calc(var(--u) * 3); background: #FFFDF4; border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 1.5) calc(var(--u) * 5); box-shadow: 0 0 0 calc(var(--u) * 0.6) #B8862E; text-align: left; }
+.eprize span { display: grid; } .eprize small { font-size: calc(var(--u) * 4.5); text-transform: uppercase; letter-spacing: 0.06em; color: #8A5A12; font-weight: 700; }
+.eprize b { font-size: calc(var(--u) * 8); color: var(--plum); line-height: 1.1; }
+.estars { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 0.5) calc(var(--u) * 1.5); max-width: calc(var(--u) * 190); }
+.estars i { font-style: normal; font-size: calc(var(--u) * 11); line-height: 1; color: #E2D0A0; text-shadow: 0 calc(var(--u) * 0.5) 0 rgba(0,0,0,.15); }
+.estars.many i { font-size: calc(var(--u) * 7); }
+.estars i.on { color: #E8A020; text-shadow: 0 0 calc(var(--u) * 2) #FFE38A; }
+.ecount { font-size: calc(var(--u) * 6.5); font-weight: 700; color: var(--plum); }
+.ecount span { font-weight: 600; color: #6E5A62; }
+.card.epic .qbtns { margin-top: 0; }
+.tbig { padding: calc(var(--u) * 1) 0; }
+.holdbtn { position: relative; overflow: hidden; font-family: var(--font); font-size: calc(var(--u) * 5); font-weight: 700; color: #5A3A08; background: #FFFDF4; border: 0; border-radius: calc(var(--u) * 2.5);
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 6); box-shadow: 0 0 0 calc(var(--u) * 0.6) #B8862E; touch-action: none; }
+.holdbtn i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #A8D088; }
+.holdbtn span { position: relative; }
+.elist { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 1.5); text-align: left; }
+.elist li { display: flex; align-items: center; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 6); }
+.elist span { display: grid; } .elist small { font-size: calc(var(--u) * 5); color: #6E5A62; }
+.gitem { display: grid; gap: calc(var(--u) * 0.5); width: 100%; text-align: left; color: var(--ink); background: #FFF9EC; border: 0; border-radius: calc(var(--u) * 2.5); margin-bottom: calc(var(--u) * 2.5);
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 4); box-shadow: 0 0 0 calc(var(--u) * 0.6) var(--plum), 0 calc(var(--u) * 1) 0 calc(var(--u) * 0.6) var(--plum); }
+.gitem:active { transform: translateY(calc(var(--u) * 1)); }
+.gitem b { font-size: calc(var(--u) * 7); color: var(--plum); } .gitem span { font-size: calc(var(--u) * 5); color: #6E5A62; }
+.card.grownups .gbtns { flex-wrap: wrap; }
+.card.grownups .estars { justify-content: flex-start; margin-bottom: calc(var(--u) * 2); }
+.card.grownups .estars i { font-size: calc(var(--u) * 7); }
+.card.grownups .ecount { margin: 0 0 calc(var(--u) * 2); }
+.card.activity, .card.eform { width: calc(var(--u) * 250); }
+.alist h3 { font-size: calc(var(--u) * 6); margin: calc(var(--u) * 3) 0 calc(var(--u) * 1); color: var(--plum); }
+.alist ul { margin: 0; padding-left: calc(var(--u) * 7); font-size: calc(var(--u) * 5.5); line-height: 1.35; }
+.alist li.own { color: #7A3A80; }
+.seg { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.5); }
+.seg button { font-size: calc(var(--u) * 5); font-weight: 700; color: var(--plum); background: #FFF9EC; border: 0; border-radius: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) calc(var(--u) * 3); box-shadow: 0 0 0 calc(var(--u) * 0.5) var(--plum); }
+.seg button.on { background: var(--plum); color: #fff; }
+.frow2 { display: grid; grid-template-columns: calc(var(--u) * 52) 1fr; align-items: center; gap: calc(var(--u) * 1) calc(var(--u) * 3); margin-top: calc(var(--u) * 2.5); font-size: calc(var(--u) * 5.5); font-weight: 700; color: var(--plum); }
+.frow2 em { grid-column: 2; font-style: normal; font-weight: 400; font-size: calc(var(--u) * 4.5); color: #6E5A62; }
+.frow2 .tin { font-size: calc(var(--u) * 6); padding: calc(var(--u) * 1.5) calc(var(--u) * 3); }
+.card.eform > .seg { margin-bottom: calc(var(--u) * 1); }
+.card.eform .gbtns { margin-top: calc(var(--u) * 3); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
@@ -353,6 +416,7 @@ button[disabled] { opacity: 0.45; }
       <button id="hQuest" class="hbtn" type="button" hidden aria-label="Your quest"></button>
       <button id="hMusic" class="hbtn" type="button" aria-label="Music on or off"></button>
       <button id="hMap" class="hbtn" type="button" hidden aria-label="Map of the treehouse"></button>
+      <button id="hEpic" class="hbtn" type="button" hidden aria-label="Your Epic Quest"></button>
     </div>
     <div id="modal" class="modal ui" hidden></div>
     <div id="title" class="ui" hidden>
@@ -1216,6 +1280,16 @@ function drawAccessory(g, k, hx, hy, R, t, sp) {
       }
       break;
     }
+    case 'shades':
+      D.r(g, hx - R + 1, hy - 2, 2 * R - 1, 1, ink); D.r(g, hx - 4, hy - 2, 4, 3, ink); D.r(g, hx + 1, hy - 2, 4, 3, ink); D.p(g, hx - 3, hy - 2, '#7E93A3'); D.p(g, hx + 2, hy - 2, '#7E93A3'); break;
+    case 'sticks': {
+      // Bonk's drumsticks: they tap when he talks, plays or is on the move
+      const busy = sp && (sp.drumming || sp.moving || (Dlg.talker === sp && Dlg.typing));
+      const a = busy ? Math.round(Math.sin(t * 18) * 2) : 0, b = busy ? Math.round(Math.cos(t * 18) * 2) : 0;
+      D.line(g, hx - R - 1, hy + 2, hx - R - 5, hy - 4 + a, '#E8C8A0'); D.p(g, hx - R - 5, hy - 5 + a, '#FFF1C8');
+      D.line(g, hx + R + 1, hy + 2, hx + R + 5, hy - 4 + b, '#E8C8A0'); D.p(g, hx + R + 5, hy - 5 + b, '#FFF1C8');
+      break;
+    }
     case 'foam': for (const [dx, dy] of [[-2, 3], [0, 4], [2, 3], [-1, 5], [1, 5], [3, 4]]) D.p(g, hx + dx, hy + dy, '#FFFFFF'); break;
     case 'brush': { const s = Math.round(Math.sin(t * 22) * 1.5); D.line(g, hx + R + 1, hy + 3 + s, hx + 2, hy + 3 + s, '#5ACDE0'); D.r(g, hx + 1, hy + 2 + s, 2, 2, '#FFFFFF'); break; }
     case 'floss': { const s = Math.round(Math.sin(t * 10) * 2); D.line(g, hx - R - 2, hy + s, hx + R + 2, hy - s, '#FFFFFF'); break; }
@@ -1406,7 +1480,7 @@ function drawParticles(g, layer) {
 const SPEAKERS = {
   n: { name: '', v: 'n' }, greg: { name: 'Greg', v: 'greg' }, sp: { name: 'A Sparkee', v: 'sp' },
   sp2: { name: 'Another Sparkee', v: 'sp' }, sp3: { name: 'A small Sparkee', v: 'sp' }, all: { name: 'The Sparkees', v: 'all' },
-  dot: { name: 'Dot', v: 'sp' }, bubbles: { name: 'Bubbles', v: 'sp' }, noodle: { name: 'Chef Noodle', v: 'sp' }, pip: { name: 'Pip', v: 'sp' },
+  dot: { name: 'Dot', v: 'sp' }, bubbles: { name: 'Bubbles', v: 'sp' }, noodle: { name: 'Chef Noodle', v: 'sp' }, pip: { name: 'Pip', v: 'sp' }, bonk: { name: 'Bonk', v: 'sp' },
 };
 const Dlg = {
   active: false, typing: false, talker: null, res: null, full: '', shown: 0, acc: 0, opts: null, hold: 0, lineId: 0, readyAt: 0,
@@ -1421,7 +1495,7 @@ const Dlg = {
     this.nm.textContent = sp.name; this.nm.hidden = !sp.name;
     this.op.innerHTML = ''; this.op.hidden = true; this.next.hidden = true; this.lineId++;
     this.el.hidden = false; this.active = true;
-    this.talker = o.actor || (['greg', 'dot', 'bubbles', 'noodle', 'pip'].includes(who) && scene ? scene[who] : null) || null;
+    this.talker = o.actor || (['greg', 'dot', 'bubbles', 'noodle', 'pip', 'bonk'].includes(who) && scene ? scene[who] : null) || null;
     this.render();
     Voice.say(text, sp.v);
   },
@@ -3694,12 +3768,296 @@ const ITEMS = {
 };
 const ROOM_POOL = (room) => Object.keys(ITEMS).filter((k) => ITEMS[k].room === room && !ITEMS[k].special);
 
+// ---------------- More quests, so every day's three are different ----------------
+READ_QUESTS.push(
+  {
+    id: 'two', title: 'The Two-Chapter Dash',
+    lead: 'Read two chapters of a chapter book. In a row! No stopping in the middle. (Stopping for snacks is allowed.)',
+    steps: ['Pick a chapter book.', 'Read two whole chapters.', 'Tell the Sparkees what happened.'],
+    ask: 'Did you read two whole chapters?',
+    sendoff: 'Go dash through two chapters!',
+    cover: { color: '#B4502A', emblem: 'book' },
+    tell: [
+      { type: 'pick', key: 'end', q: 'How did the second chapter end?', options: [['cliff', 'A cliffhanger!', 'e_eyes'], ['happy', 'Happy', 'e_smile'], ['funny', 'Funny', 'e_laugh'], ['sleepy', 'Calm', 'e_moon'], ['weird', 'Weird', 'e_mystery']],
+        react: {
+          cliff: ['A cliffhanger!', 'Greg cannot stand it. Greg needs to know. Please read more soon.'],
+          happy: ['A happy ending! For now.', 'Chapters are sneaky. The next one could have a goose in it.'],
+          funny: ['A funny ending!', 'Greg laughed and he has not even read it.'],
+          sleepy: ['A calm ending.', 'Like a chapter putting on its pajamas.'],
+          weird: ['A weird ending!', 'Weird is the best. Greg is weird. Greg checked.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us what happened in both chapters!' },
+    ],
+  },
+  {
+    id: 'sky', title: 'Read Under the Sky',
+    lead: 'Take a book outside. Or sit by a window where you can see the sky. Then read!',
+    steps: ['Grab a book.', 'Find some sky.', 'Read under it!'],
+    ask: 'Did you read under the sky?',
+    sendoff: 'Go find some sky!',
+    cover: { color: '#3E5AA8', emblem: 'sun' },
+    tell: [
+      { type: 'pick', key: 'sky', q: 'What was the sky doing?', options: [['sunny', 'Sunny', 'e_sun'], ['cloudy', 'Cloudy', 'e_cloud'], ['dark', 'Dark', 'e_moon'], ['rain', 'Rainy', 'e_splash'], ['snow', 'Snowy', 'e_star']],
+        react: {
+          sunny: ['Sunny!', 'The sun was reading over your shoulder. The sun is very nosy.'],
+          cloudy: ['Cloudy!', 'One of those clouds was probably shaped like Greg.'],
+          dark: ['Dark! A night reader!', 'The stars love a bedtime story.'],
+          rain: ['Rainy!', 'Reading by a rainy window is the coziest thing there is. It is science.'],
+          snow: ['Snowy!', 'Every snowflake is different. Just like every Greg. There is only one Greg.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us your favorite part!' },
+    ],
+  },
+  {
+    id: 'voices', title: 'Silly Voices',
+    lead: 'Read a page out loud. Give every character a different silly voice. Squeaky! Rumbly! Robot!',
+    steps: ['Pick a book with talking in it.', 'Invent a voice for each character.', 'Read a page out loud!'],
+    ask: 'Did you read with silly voices?',
+    sendoff: 'Go warm up your silly voices!',
+    cover: { color: '#9A6AB0', emblem: 'laugh' },
+    tell: [
+      { type: 'pick', key: 'voice', q: 'What was your best voice?', options: [['squeak', 'Squeaky', 'a_other'], ['rumble', 'Rumbly', 'a_bear'], ['robot', 'Robot', 'e_robot'], ['fancy', 'Fancy', 'e_star'], ['whisper', 'Whispery', 'e_cloud'], ['grump', 'Grumpy', 'e_no']],
+        react: {
+          squeak: ['Squeaky!', 'That is how Sparkees sound to bears.'],
+          rumble: ['Rumbly!', 'Greg felt that one in his feet.'],
+          robot: ['Robot! Beep boop.', 'Greg tried a robot voice once. He got stuck that way until lunch.'],
+          fancy: ['Fancy!', 'Oh la la. Greg is putting on a tiny bow tie.'],
+          whisper: ['Whispery!', 'Pip would be so proud.'],
+          grump: ['Grumpy!', 'Every story needs one grump. In our story it is the bookshelf.'],
+        } },
+      { type: 'feel' },
+    ],
+  },
+  {
+    id: 'world', title: 'Read the World',
+    lead: 'Words are hiding all over your house. Read something that is NOT a book! A cereal box. A sign. A recipe. A map.',
+    steps: ['Hunt for words that are not in a book.', 'Read them all.', 'Tell the Sparkees what you found.'],
+    ask: 'Did you read something that is not a book?',
+    sendoff: 'Go hunt for hiding words!',
+    cover: { color: '#5D6A3E', emblem: 'eyes' },
+    tell: [
+      { type: 'pick', key: 'what', q: 'What did you read?', options: [['box', 'A food box', 'e_apple'], ['sign', 'A sign', 'e_star'], ['recipe', 'A recipe', 'e_spoon'], ['map', 'A map', 'e_map'], ['mail', 'A letter', 'e_heart'], ['other', 'Something else', 'e_mystery']],
+        react: {
+          box: ['A food box!', 'Cereal boxes are just very short books about cereal.'],
+          sign: ['A sign!', 'Signs are bossy. STOP. EXIT. Greg once saw one that said WET PAINT. It was right.'],
+          recipe: ['A recipe!', 'A recipe is a story where the ending is food. The best ending.'],
+          map: ['A map!', 'Greg has a map too. You may have seen it. It is magic.'],
+          mail: ['A letter!', 'Somebody wrote those words just for one person. Fancy.'],
+          other: ['A mystery thing!', 'Words really are everywhere. Greg found one on his foot.'],
+        } },
+      { type: 'feel' },
+    ],
+  },
+  {
+    id: 'fact', title: 'The Fact Finder',
+    lead: 'Read a book about REAL things. Animals, space, bugs, trucks, volcanoes. Bring back one amazing fact.',
+    steps: ['Find a book about real things.', 'Read it.', 'Catch one amazing fact!'],
+    ask: 'Did you find an amazing fact?',
+    sendoff: 'Go catch a fact!',
+    cover: { color: '#2E3D4A', emblem: 'bulb' },
+    tell: [
+      { type: 'outloud', say: 'Tell us your amazing fact. Out loud!' },
+      { type: 'pick', key: 'about', q: 'What was the book about?', options: [['animal', 'Animals', 'a_fox'], ['space', 'Space', 'e_moon'], ['body', 'Bodies', 'e_heart'], ['machine', 'Machines', 'e_robot'], ['earth', 'The Earth', 'e_tree'], ['other', 'Something else', 'e_mystery']],
+        react: {
+          animal: ['Animals!', 'Greg is technically an animal. Nobody has written a book about him. Yet.'],
+          space: ['Space!', 'Space is very big. Greg is very small. It evens out.'],
+          body: ['Bodies!', 'You have a skeleton inside you RIGHT NOW. Do not panic.'],
+          machine: ['Machines!', 'Greg invented a machine once. It was a stick. It worked great.'],
+          earth: ['The Earth!', 'Greg lives on the Earth. He gives it four stars.'],
+          other: ['Something else!', 'The world is full of real things. Too many to count. Greg got to eleven.'],
+        } },
+    ],
+  },
+  {
+    id: 'twenty', title: 'The Long Sit',
+    lead: 'Read for twenty whole minutes. Any book you want. Get comfy first. Really comfy.',
+    steps: ['Get very, very comfy.', 'Read for twenty minutes.', 'Tell the Sparkees how far you got.'],
+    ask: 'Did you read for twenty minutes?',
+    sendoff: 'Go get comfy!',
+    cover: { color: '#612C48', emblem: 'pillow' },
+    tell: [
+      { type: 'pick', key: 'far', q: 'How far did you get?', options: [['bit', 'A few pages', 'e_book'], ['chapter', 'A whole chapter', 'e_star'], ['lots', 'Lots of chapters', 'e_laugh'], ['all', 'The whole book!', 'e_heart']],
+        react: {
+          bit: ['A few pages!', 'Slow reading is good reading. You taste every word.'],
+          chapter: ['A whole chapter!', 'Chapter by chapter. That is how every big book gets read.'],
+          lots: ['LOTS of chapters!', 'Your eyes must be so strong. Do they have muscles? Greg will find out.'],
+          all: ['The WHOLE BOOK?!', 'Greg needs to lie down. In a good way.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us what happened!' },
+    ],
+  },
+);
+FOOD_QUESTS.push(
+  {
+    id: 'sniff', title: 'The Sniff Test',
+    lead: 'Smell three different foods before you eat them. Noses are just tongues that work from far away.',
+    steps: ['Pick three foods.', 'Give each one a big sniff.', 'Tell Chef Noodle the best smell.'],
+    icons: ['e_eyes', 'e_smile', 'e_star'],
+    ask: 'Did you sniff three foods?',
+    tell: [{ type: 'pick', key: 'smell', q: 'What smelled the best?', options: [['sweet', 'Something sweet', 'e_candy'], ['fruit', 'A fruit', 'e_apple'], ['warm', 'Something warm', 'e_pot'], ['fresh', 'Something fresh', 'e_cucumber'], ['spicy', 'Something spicy', 'e_pepper'], ['odd', 'Something odd', 'e_mystery']],
+      react: { sweet: ['Something sweet!', 'Your nose has excellent taste. Which is confusing.'], fruit: ['A fruit!', 'Fruit smells like a tiny vacation.'], warm: ['Something warm!', 'Warm smells are a hug for your nose.'], fresh: ['Something fresh!', 'Crisp! Chef Noodle sniffed a cucumber once and felt very calm.'], spicy: ['Something spicy!', 'Did you sneeze? Chef Noodle always sneezes. Achoo-dle.'], odd: ['Something odd!', 'The odd ones are the most interesting. Chef Noodle smelled a sock by mistake. Do not smell socks.'] } },
+      { type: 'verdict' }],
+    cover: { emblem: 'eyes' },
+  },
+  {
+    id: 'dip', title: 'Dip It!',
+    lead: 'Dip a vegetable or a fruit into something. Hummus, yogurt, ranch, peanut butter. Dunk and crunch!',
+    steps: ['Pick something to dip.', 'Pick a dip.', 'Dunk it and take a bite!'],
+    icons: ['e_carrot', 'e_cup', 'e_smile'],
+    ask: 'Did you dip and bite?',
+    tell: [{ type: 'pick', key: 'dip', q: 'What did you dip?', options: [['carrot', 'Carrot', 'e_carrot'], ['cucumber', 'Cucumber', 'e_cucumber'], ['pepper', 'Pepper', 'e_pepper'], ['apple', 'Apple', 'e_apple'], ['broccoli', 'Broccoli', 'e_broccoli'], ['other', 'Something else', 'e_mystery']],
+      react: { carrot: ['A carrot!', 'The carrot went for a swim. Carrots love that.'], cucumber: ['A cucumber!', 'Cool as a cucumber. In a pool. Of dip.'], pepper: ['A pepper!', 'A pepper is basically a spoon you can eat.'], apple: ['An apple!', 'Apple slices are the fanciest dippers.'], broccoli: ['Broccoli!', 'You dunked a tiny tree. Chef Noodle salutes you.'], other: ['A mystery dipper!', 'Chef Noodle dipped a cracker in soup once. He still talks about it.'] } },
+      { type: 'taste' }, { type: 'verdict' }],
+    cover: { emblem: 'cup' },
+  },
+  {
+    id: 'newway', title: 'Same Food, New Way',
+    lead: 'Try a food you already know, but made a new way. Raw carrot or cooked carrot? Apple slices or applesauce?',
+    steps: ['Pick a food you know.', 'Try it a brand-new way.', 'Tell Chef Noodle which way wins.'],
+    icons: ['e_bulb', 'e_spoon', 'e_smile'],
+    ask: 'Did you try a food a new way?',
+    tell: [{ type: 'pick', key: 'win', q: 'Which way wins?', options: [['new', 'The new way!', 'e_star'], ['old', 'The old way', 'e_heart'], ['both', 'Both!', 'e_laugh'], ['none', 'Hmm. Neither.', 'e_maybe']],
+      react: { new: ['The new way wins!', 'Chef Noodle is ringing a tiny bell. Ding!'], old: ['The old way wins!', 'A classic. Like toast. Toast never changes.'], both: ['Both!', 'Now you have two foods for the price of one food.'], none: ['Neither! That is allowed.', 'You tried. Trying is the brave part. Chef Noodle says so twice a day.'] } },
+      { type: 'taste' }],
+    cover: { emblem: 'bulb' },
+  },
+  {
+    id: 'clear', title: 'Kitchen Helper',
+    lead: 'After a meal, carry your plate and cup to the sink. Then carry one more thing for somebody else!',
+    steps: ['Finish your meal.', 'Carry your plate and cup.', 'Carry one more thing to help.'],
+    icons: ['e_table', 'e_cup', 'e_heart'],
+    ask: 'Did you help clear the table?',
+    tell: [{ type: 'pick', key: 'extra', q: 'What was your extra thing?', options: [['plate', 'A plate', 'e_table'], ['cup', 'A cup', 'e_cup'], ['fork', 'Forks and spoons', 'e_spoon'], ['food', 'Leftover food', 'e_pot'], ['wipe', 'I wiped the table', 'e_splash']],
+      react: { plate: ['A plate!', 'Careful hands. Chef Noodle carries plates on his hat. Do not do that.'], cup: ['A cup!', 'Every cup counts. Chef Noodle counted. It was one.'], fork: ['Forks and spoons!', 'The spoons say thank you. Spoons are very polite.'], food: ['Leftovers!', 'Leftovers are just tomorrow\'s food, waiting.'], wipe: ['You wiped the table!', 'So shiny. Chef Noodle can see his hat in it.'] } }],
+    cover: { emblem: 'table' },
+  },
+  {
+    id: 'water', title: 'The Water Wizard',
+    lead: 'Drink a whole glass of water with a meal. Glug, glug. Your insides will do a happy dance.',
+    steps: ['Pour a glass of water.', 'Drink it with your meal.', 'All of it!'],
+    icons: ['e_cup', 'e_splash', 'e_smile'],
+    ask: 'Did you drink a whole glass of water?',
+    tell: [{ type: 'pick', key: 'fancy', q: 'How did you drink it?', options: [['sips', 'Tiny sips', 'e_smile'], ['gulps', 'Big gulps', 'e_laugh'], ['straw', 'With a straw', 'e_star'], ['ice', 'With ice', 'e_cloud']],
+      react: { sips: ['Tiny sips!', 'Very fancy. Like a queen. Or a hummingbird.'], gulps: ['Big gulps!', 'Glug glug glug. That is the sound of a happy tummy.'], straw: ['A straw!', 'Straws make everything taste like a party.'], ice: ['With ice! Clink clink.', 'Chef Noodle put ice in his hat once. Cold idea.'] } }],
+    cover: { emblem: 'splash' },
+  },
+);
+ART_QUESTS.push(
+  {
+    id: 'comic', size: 'doodle', title: 'Three-Box Comic',
+    icon: 'e_book',
+    icons: ['e_pencil', 'e_bulb', 'e_laugh'],
+    lead: 'Draw three boxes in a row. Tell a tiny story in them. First this! Then that! Then SURPRISE!',
+    steps: ['Draw three boxes.', 'Draw the beginning and the middle.', 'Draw a surprise ending!'],
+    aside: '(Dot\'s comic was about a dot. In the end, it was still a dot. Surprise.)',
+    ask: 'Did you draw a three-box comic?',
+    tell: ['photo', 'feel'],
+  },
+  {
+    id: 'monster', size: 'doodle', title: 'The Friendly Monster',
+    icon: 'a_dragon',
+    icons: ['e_pencil', 'e_eyes', 'e_smile'],
+    lead: 'Draw a monster with exactly five eyes. But a FRIENDLY one. What does it like to eat? Probably pancakes.',
+    steps: ['Draw a big monster shape.', 'Add exactly five eyes.', 'Make it look friendly!'],
+    aside: '(Count the eyes twice. Monsters are picky about that.)',
+    ask: 'Did you draw a friendly monster?',
+    tell: ['photo', 'name', 'feel'],
+  },
+  {
+    id: 'window', size: 'doodle', title: 'Out the Window',
+    icon: 'e_eyes',
+    icons: ['e_eyes', 'e_pencil', 'e_tree'],
+    lead: 'Look out a window. Draw what you really see. Then add ONE thing that is not really there.',
+    steps: ['Pick a window.', 'Draw what you see.', 'Sneak in one made-up thing!'],
+    aside: '(Dot added a whale to her window. Nobody noticed for a week.)',
+    ask: 'Did you draw out the window?',
+    tell: ['photo', 'feel'],
+  },
+  {
+    id: 'band', size: 'doodle', title: 'The Sparkee Band',
+    icon: 'e_note',
+    icons: ['e_pencil', 'e_note', 'e_star'],
+    lead: 'Draw the Sparkees playing in a band! Who plays the drums? Who plays the tuba? Who just dances?',
+    steps: ['Draw some Sparkees.', 'Give each one an instrument.', 'Give the band a name!'],
+    aside: '(Greg plays the triangle. He is very serious about it.)',
+    ask: 'Did you draw the Sparkee band?',
+    tell: ['photo', 'name', 'feel'],
+  },
+  {
+    id: 'onecolor', size: 'doodle', title: 'One Color Only',
+    icon: 'e_splash',
+    icons: ['e_splash', 'e_pencil', 'e_star'],
+    lead: 'Pick ONE crayon. Just one! Draw a whole picture with only that color.',
+    steps: ['Choose one single crayon.', 'Draw a whole picture.', 'No peeking at the other crayons!'],
+    aside: '(The other crayons will be jealous. They will get over it.)',
+    ask: 'Did you make a one-color picture?',
+    tell: ['photo', 'feel'],
+  },
+);
+
+// ---------------- The Music Room (Bonk) ----------------
+// One practice a day. Ten minutes, with a timer. It is always the same quest on purpose:
+// what to practice comes from the real drum teacher, not from the game.
+const PRACTICE_MIN = 10;
+const PRACTICE = {
+  title: 'Drum Practice',
+  lead: `Practice your drums for ${PRACTICE_MIN} minutes. Play the things your teacher showed you!`,
+  steps: ['Get your sticks.', 'Start the timer.', `Play for ${PRACTICE_MIN} minutes!`],
+  played: { q: 'What did you play?', options: [['lesson', 'My lesson stuff', 'e_book'], ['beat', 'A beat', 'e_drum'], ['song', 'A song', 'e_note'], ['fast', 'Fast stuff', 'e_star'], ['slow', 'Slow and careful', 'e_moon'], ['loud', 'LOUD stuff', 'e_laugh']],
+    react: {
+      lesson: ['Your lesson stuff!', 'That is how drummers get good. Bonk knows. Bonk practiced on a pot for 300 years.'],
+      beat: ['A beat! Boom, tap, boom-boom, tap.', 'Bonk felt it in his feet. Bonk is mostly feet.'],
+      song: ['A whole song!', 'The Sparkees want to dance to it. Sparkees dance like popcorn.'],
+      fast: ['Fast stuff!', 'Your sticks were a blur. Bonk blinked and missed it.'],
+      slow: ['Slow and careful!', 'Slow is how you get fast. It is a drummer secret. Do not tell the tubas.'],
+      loud: ['LOUD STUFF!', 'BONK LOVES LOUD. Sorry. Bonk loves loud.'],
+    } },
+  feels: [['fun', 'Happy', 'laugh'], ['proud', 'Proud', 'star'], ['calm', 'Calm', 'cozy'], ['tricky', 'Frustrated', 'sad']],
+  feelReact: {
+    fun: ['Happy! Drums are happy.', 'It is very hard to be sad while going BOOM.'],
+    proud: ['Proud! You should be.', 'Ten whole minutes. Bonk is doing a drum roll for you. Brrrrrrr-BOOM.'],
+    calm: ['Calm. Like a slow, steady beat.', 'Boom... boom... boom... Bonk almost fell asleep. In a good way.'],
+    tricky: ['Frustrated! Drums do that sometimes.', 'The tricky parts get less tricky every single day you play them. That is why you practice. Bonk promises.'],
+  },
+};
+// what she can tell a room she did on her own (one a day per room)
+const FREE = {
+  read: { title: 'My Own Reading', q: 'What did you read, all on your own?', hint: 'Like: I read to my sister', icon: 'e_book', after: ['You did that all on your own?', 'Nobody even asked! That is the most magic kind of reading.'] },
+  art: { title: 'My Own Art', q: 'What did you make, all on your own?', hint: 'Like: I built a castle', icon: 'e_splash', after: ['You made that all on your own?', 'An artist who makes things just because! Dot is sparkling on purpose.'] },
+  food: { title: 'My Own Brave Bite', q: 'What did you try or help with, all on your own?', hint: 'Like: I tried a mushroom', icon: 'e_spoon', after: ['All on your own?', 'Nobody had to ask! Chef Noodle is spinning his hat.'] },
+  music: { title: 'My Own Music', q: 'What music did you make, all on your own?', hint: 'Like: I made up a song', icon: 'e_note', after: ['You made music just because?', 'That is the whole point of music! Bonk is so happy he is vibrating.'] },
+};
+// prizes a grown-up can promise for an Epic Quest
+const EPIC_PRIZES = [['pizza', 'Pizza night', 'e_pizza'], ['sushi', 'Sushi dinner', 'e_sushi'], ['icecream', 'Ice cream trip', 'e_cone'], ['trip', 'A special trip', 'e_ticket'], ['game', 'A new game', 'e_robot'], ['other', 'Something else', 'e_trophy']];
+const EPIC_KINDS = {
+  book: { name: 'Read a chapter book', word: 'chapter', button: 'I read a chapter!', icon: 'e_book', def: 10 },
+  drum: { name: 'Drum practice days', word: 'day', button: null, icon: 'e_drum', def: 7 },
+  custom: { name: 'Something else', word: 'step', button: 'I did one!', icon: 'e_star', def: 5 },
+};
+Object.assign(ITEMS, {
+  kick: { room: 'music', lines: ['A big bass drum!', 'BOOM. It is the heartbeat of the whole band.'] },
+  snare: { room: 'music', lines: ['A snare drum!', 'It goes CRACK. Like a very small thunder.'] },
+  hihat: { room: 'music', lines: ['A hi-hat!', 'Two cymbals that kiss. Tss, tss, tss.'] },
+  toms: { room: 'music', lines: ['Two tom-toms!', 'One says DUM. One says DOOM. They are brothers.'] },
+  crash: { room: 'music', lines: ['A crash cymbal!', 'For the loudest, shiniest part of the song.'] },
+  stool: { room: 'music', lines: ['A drum stool!', 'Drummers call it a throne. Bonk is a king now.'] },
+  shades: { room: 'music', wear: 'shades', lines: ['Sunglasses! For the band.', 'Every Sparkee gets a pair. Now they look extremely cool.'] },
+  discoball: { room: 'music', lines: ['A disco ball!', 'It throws tiny lights everywhere. Like a Sparkee, but round. And a ball.'] },
+  amp: { room: 'music', lines: ['A giant speaker!', 'It makes small sounds big. It makes big sounds ENORMOUS.'] },
+  banner: { room: 'music', lines: ['A band banner!', 'It says THE SPARKEES. The band finally has a name.'] },
+  guitar: { room: 'music', lines: ['A tiny guitar!', 'It has four strings and one of them is yarn.'] },
+  keys: { room: 'music', lines: ['A little piano!', 'Plink, plonk. Some keys are loud. Some keys are shy.'] },
+});
+
 // ===================== Save upgrade & shared quest flow =====================
 // Chapter one saved only save.book and save.item. Everything after it lives in these fields.
 function migrateSave() {
   if (!Array.isArray(save.books)) save.books = save.book ? [Object.assign({ q: 'animal' }, save.book)] : [];
   if (!save.items) save.items = { library: save.item ? [save.item] : [], studio: [], bath: [] };
-  for (const r of ['library', 'studio', 'bath', 'kitchen', 'tower']) if (!Array.isArray(save.items[r])) save.items[r] = [];
+  for (const r of ['library', 'studio', 'bath', 'kitchen', 'tower', 'music']) if (!Array.isArray(save.items[r])) save.items[r] = [];
   if (!save.active) save.active = {};
   if (!save.doneQ) save.doneQ = { read: save.book ? ['animal'] : [] };
   for (const k of ['read', 'art', 'food']) { if (!(k in save.active)) save.active[k] = null; if (!Array.isArray(save.doneQ[k])) save.doneQ[k] = []; }
@@ -3714,6 +4072,14 @@ function migrateSave() {
   if (!save.lib) save.lib = { level: 1, build: 0 };
   if (save.daily && !save.daily.food) { save.daily.food = []; save.daily.done.food = []; }
   if (save.pending && !save.pending.at) { save.pending.at = save.pending.room; save.pending.keep = 1; }
+  // the music room, the daily shuffle, free choice, Epic Quests and the grown-ups' log
+  if (!save.seen) save.seen = {};
+  for (const k of ['read', 'art', 'food']) if (!save.seen[k]) save.seen[k] = {};
+  if (save.daily && !save.daily.free) save.daily.free = {};
+  if (!save.practiceDays) save.practiceDays = {};
+  if (!Array.isArray(save.log)) save.log = [];
+  if (!Array.isArray(save.epicDone)) save.epicDone = [];
+  if (save.epic && typeof save.epic !== 'object') save.epic = null;
   persist();
 }
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -3737,7 +4103,7 @@ function roomOf(kind) { return kind === 'read' && save.lib && save.lib.level >= 
 // arriving in "the library" means the newest level once it is built
 function libraryRoom() { return save.lib && save.lib.level >= 2 ? 'tower' : 'library'; }
 const WHERE_OF = { read: 'bookshelf', art: 'easel', food: 'stove' };
-const HOST_OF = { library: 'greg', studio: 'dot', kitchen: 'noodle', bath: 'bubbles', tower: 'pip' };
+const HOST_OF = { library: 'greg', studio: 'dot', kitchen: 'noodle', bath: 'bubbles', tower: 'pip', music: 'bonk' };
 function artQuest(id) { return ART_QUESTS.find((q) => q.id === id) || ART_QUESTS[0]; }
 function foodQuest(id) { return FOOD_QUESTS.find((q) => q.id === id) || FOOD_QUESTS[0]; }
 function questOf(kind, id) { return kind === 'read' ? readQuest(id) : kind === 'art' ? artQuest(id) : foodQuest(id); }
@@ -3745,35 +4111,58 @@ function questOf(kind, id) { return kind === 'read' ? readQuest(id) : kind === '
 // ---------------- Today's three quests per room ----------------
 // Each room offers three quests a day. Finish one, or all three; then that room rests until tomorrow.
 const DAILY_N = 3;
-function makeDailySet(kind) {
+// Every day is a new set. Quests that were on the board yesterday (done or not) sit out today,
+// and the ones she has gone longest without seeing come back first. A quest she skipped does
+// come around again, about a week later, so skipping is not a way to make one disappear.
+function makeDailySet(kind, prev) {
   const list = QUEST_LISTS[kind](), done = save.doneQ[kind] || [], set = [];
+  const seen = save.seen[kind] || {}, yesterday = (prev && prev[kind]) || [];
+  // a quest she accepted and has not finished stays (a bedtime book gets told in the morning)
   if (save.active && save.active[kind]) set.push(save.active[kind]);
-  const last = done[done.length - 1];
-  const fresh = (q) => !done.includes(q.id) && !set.includes(q.id);
-  const again = (q) => !set.includes(q.id) && q.id !== 'animal' && q.id !== last;
-  const add = (cands) => { for (const q of cands) { if (set.length >= DAILY_N) break; if (!set.includes(q.id)) set.push(q.id); } };
+  const ok = (q) => !set.includes(q.id) && q.id !== 'animal';
+  // longest-unseen first; never-seen ones before everything; ties in random order
+  const byRest = (qs) => shuffle(qs).sort((a, b) => (seen[a.id] || '').localeCompare(seen[b.id] || ''));
+  // pick from the most-rested part of the pool, shuffled, so the same three do not travel around together
+  const mixed = (qs) => { const r = byRest(qs), n = Math.max(DAILY_N + 2, Math.ceil(r.length * 0.6)); return [...shuffle(r.slice(0, n)), ...r.slice(n)]; };
+  const order = (qs) => [...mixed(qs.filter((q) => ok(q) && !yesterday.includes(q.id))), ...byRest(qs.filter((q) => ok(q) && yesterday.includes(q.id)))];
+  const add = (cands, max = DAILY_N) => { for (const q of cands) { if (set.length >= max) break; if (!set.includes(q.id)) set.push(q.id); } };
   if (kind === 'art') {
-    // at most one big project a day; the rest are quick doodles. New quests first.
+    // at most one big project a day; the rest are quick doodles
     const hasProject = () => set.some((id) => artQuest(id).size === 'project');
     const pool = (size) => list.filter((q) => q.size === size);
-    if (!hasProject()) add([...pool('project').filter(fresh), ...shuffle(pool('project').filter(again))].slice(0, 1));
-    add([...shuffle(pool('doodle').filter(fresh)), ...shuffle(pool('doodle').filter(again))]);
+    if (!hasProject()) add(order(pool('project')).slice(0, 1), set.length + 1);
+    add(order(pool('doodle')));
+    add(order(list));
     // the family tree comes first for a brand-new studio
     if (!done.includes('family') && !set.includes('family')) set[0] = 'family';
     return set;
   }
-  add(shuffle(list.filter(fresh)));
-  add(shuffle(list.filter(again)));
+  add(order(list));
   return set;
 }
 function daily() {
   const k = todayKey();
-  if (!save.daily || save.daily.date !== k) { save.daily = { date: k, read: makeDailySet('read'), art: makeDailySet('art'), food: makeDailySet('food'), done: { read: [], art: [], food: [] } }; persist(); }
+  if (!save.daily || save.daily.date !== k) {
+    const prev = save.daily;
+    // remember when each quest was last on the board
+    if (prev) for (const kind of ['read', 'art', 'food']) for (const id of prev[kind] || []) save.seen[kind][id] = prev.date;
+    save.daily = { date: k, read: makeDailySet('read', prev), art: makeDailySet('art', prev), food: makeDailySet('food', prev), done: { read: [], art: [], food: [] }, free: {} };
+    persist();
+  }
   return save.daily;
 }
 function dayOpen(kind) { const d = daily(); return d[kind].filter((id) => !d.done[kind].includes(id)); }
 function dayDone(kind) { return dayOpen(kind).length === 0; }
-function markDayDone(kind, id) { const d = daily(); if (d[kind].includes(id) && !d.done[kind].includes(id)) d.done[kind].push(id); }
+function markDayDone(kind, id) {
+  const d = daily();
+  if (d[kind].includes(id) && !d.done[kind].includes(id)) d.done[kind].push(id);
+  logDone(kind, questOf(kind, id).title);
+}
+// a short diary for the grown-ups' page: what she did and when
+function logDone(kind, text) {
+  save.log.push({ d: todayKey(), k: kind, t: String(text).slice(0, 140) });
+  if (save.log.length > 300) save.log.splice(0, save.log.length - 300);
+}
 // what the room's helper says after a quest: how many are left today
 function leftLines(kind) {
   const n = dayOpen(kind).length, where = WHERE_OF[kind];
@@ -3796,6 +4185,7 @@ const ROOMS = {
   studio: { name: 'The Art Studio', open: () => !!save.flags.hatch },
   bath: { name: 'The Bathroom', open: () => !!save.flags.hatch },
   kitchen: { name: 'The Kitchen', open: () => !!save.flags.kitchenKey },
+  music: { name: 'The Music Room', open: () => save.stage === 'done' },
 };
 function roomProgress(room) {
   const pool = ROOM_POOL(room);
@@ -4483,7 +4873,7 @@ SCENES.library = {
         if (c === 0) return this.toTower();
       }
       const pick = await openQuestBoard('read');
-      if (!pick) { if (dayDone('read')) await say('greg', 'All three quests done today! The bookshelf is napping. Three new quests tomorrow.'); return; }
+      if (!pick) { if (!boardQuiet() && dayDone('read')) await say('greg', 'All three quests done today! The bookshelf is napping. Three new quests tomorrow.'); return; }
       if (pick === save.active.read) {
         const r = await openInProgress('read', readQuest(pick));
         if (r === 'done') await this.tellRead(true);
@@ -5204,7 +5594,7 @@ SCENES.studio = {
     if (!save.flags.dotMet) return;
     if (this.presents || save.pending) { await say('dot', 'Open your present first!'); return; }
     const pick = await openQuestBoard('art');
-    if (!pick) { if (dayDone('art')) await say('dot', 'All three art quests done today! My easel needs a rest. Three new ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('art')) await say('dot', 'All three art quests done today! My easel needs a rest. Three new ones tomorrow.'); return; }
     if (pick === save.active.art) {
       const r = await openInProgress('art', artQuest(pick));
       if (r === 'done') await this.tellArt(true);
@@ -5787,7 +6177,7 @@ SCENES.kitchen = {
     if (!save.flags.chefMet) return;
     if (this.presents || save.pending) { await say('noodle', 'Open your present first!'); return; }
     const pick = await openQuestBoard('food');
-    if (!pick) { if (dayDone('food')) await say('noodle', 'All three food quests done today! The stove is having a little nap. New ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('food')) await say('noodle', 'All three food quests done today! The stove is having a little nap. New ones tomorrow.'); return; }
     if (pick === save.active.food) { const r = await openInProgress('food', foodQuest(pick)); if (r === 'done') await this.tellFood(true); return; }
     AU.sfx('chime');
     await acceptAndGo('food', foodQuest(pick));
@@ -6212,7 +6602,7 @@ const TOWER_BOOK = [170, 188];
   T0.questBook = async function () {
     if (this.presents || save.pending) { await say('pip', '(whispering) Open your present first!'); return; }
     const pick = await openQuestBoard('read');
-    if (!pick) { if (dayDone('read')) await say('greg', 'All three reading quests done today! The quest book is napping. Three new ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('read')) await say('greg', 'All three reading quests done today! The quest book is napping. Three new ones tomorrow.'); return; }
     if (pick === save.active.read) {
       const r = await openInProgress('read', readQuest(pick));
       if (r === 'done') await this.tellRead(true);
@@ -6318,6 +6708,446 @@ const TOWER_BOOK = [170, 188];
   };
 })();
 
+// ===================== Chapter four art: the Music Room, prize icons =====================
+function emblemIcon4(kind) {
+  const [c, g] = mk(20, 20);
+  switch (kind) {
+    case 'drum': D.r(g, 3, 8, 14, 8, '#C8323C'); D.ell(g, 10, 16, 7, 2, '#A82A36'); D.ell(g, 10, 8, 7, 2, '#F4EBD9'); D.r(g, 3, 9, 14, 1, '#DCA438'); D.r(g, 3, 14, 14, 1, '#DCA438');
+      for (const x of [5, 9, 13]) D.line(g, x, 10, x + 2, 13, '#F2D27A'); D.line(g, 2, 1, 8, 6, '#E8C8A0'); D.line(g, 18, 1, 12, 6, '#E8C8A0'); break;
+    case 'timer': D.disc(g, 10, 11, 8, '#C8323C'); D.disc(g, 10, 11, 6, '#FFFDF4'); D.r(g, 8, 1, 4, 2, '#7E93A3'); D.r(g, 9, 3, 2, 1, '#7E93A3'); D.r(g, 10, 7, 1, 5, C.ink); D.r(g, 10, 11, 4, 1, C.ink); D.p(g, 16, 4, '#7E93A3'); D.p(g, 17, 5, '#7E93A3'); break;
+    case 'ticket': D.r(g, 1, 5, 18, 11, '#F2C230'); D.r(g, 1, 5, 18, 2, '#FFE38A'); D.r(g, 1, 14, 18, 2, '#C8962A'); g.clearRect(0, 9, 2, 3); g.clearRect(18, 9, 2, 3);
+      for (const y of [7, 9, 11, 13]) D.p(g, 6, y, '#96700A'); D.twinkle(g, 12, 10, 2, '#C8323C'); D.p(g, 12, 10, '#FFFFFF'); break;
+    case 'pizza': D.poly(g, [[2, 3], [18, 3], [10, 19]], '#F2C94C'); D.r(g, 2, 2, 17, 3, '#C8862E'); D.r(g, 3, 2, 15, 1, '#E8B870');
+      for (const [x, y] of [[7, 7], [12, 8], [9, 12]]) { D.disc(g, x, y, 1.6, '#C8323C'); D.p(g, x, y, '#E8686A'); } D.p(g, 13, 5, '#6F9A45'); D.p(g, 6, 5, '#6F9A45'); D.p(g, 11, 15, '#6F9A45'); break;
+    case 'sushi': D.ell(g, 10, 12, 8, 5, '#2E3D2A'); D.ell(g, 10, 9, 8, 5, '#2E3D2A'); D.r(g, 2, 9, 17, 4, '#2E3D2A'); D.ell(g, 10, 9, 7, 4, '#FFFDF4');
+      D.disc(g, 8, 9, 2, '#F28A5A'); D.disc(g, 12, 8, 2, '#6F9A45'); D.p(g, 11, 11, '#F2C94C'); D.p(g, 12, 11, '#F2C94C'); D.p(g, 7, 8, '#FFB890'); break;
+    case 'cone': D.poly(g, [[5, 10], [15, 10], [10, 19]], '#C8946A'); D.line(g, 7, 11, 11, 16, '#9C6B45'); D.line(g, 13, 11, 9, 16, '#9C6B45'); D.disc(g, 10, 7, 5, '#F7B6C8'); D.disc(g, 8, 5, 1, '#FFFFFF'); D.disc(g, 10, 2, 1, '#C8323C'); D.r(g, 5, 9, 11, 2, '#E98AA2'); break;
+    case 'trophy': D.r(g, 6, 2, 8, 8, '#DCA438'); D.ell(g, 10, 10, 4, 2, '#DCA438'); D.r(g, 6, 2, 8, 1, '#F2D27A'); D.r(g, 7, 3, 1, 5, '#FFF1C8'); D.ring(g, 4, 5, 2, '#DCA438'); D.ring(g, 15, 5, 2, '#DCA438');
+      D.r(g, 9, 12, 2, 3, '#B8862E'); D.r(g, 6, 15, 8, 3, '#7A4E33'); D.r(g, 6, 15, 8, 1, '#9C6B45'); break;
+  }
+  return outlined(c, C.ink);
+}
+function makeIcons4() {
+  for (const k of ['drum', 'timer', 'ticket', 'pizza', 'sushi', 'cone', 'trophy']) ICONS['e_' + k] = emblemIcon4(k);
+}
+
+// ===================== The Music Room =====================
+const MUS = { stand: [232, 126], kit: [136, 132], door: [20, 150], stage: [68, 208], pot: [80, 146] };
+function paintMusic(g) {
+  const rnd = rand(77);
+  D.r(g, 0, 0, W, H, '#24140E');
+  // ceiling with beams and a bar of stage lights
+  D.r(g, 0, 0, W, 30, '#3A2230'); for (let x = 22; x < W; x += 60) { D.r(g, x, 0, 8, 30, C.wood2); D.r(g, x, 0, 1, 30, C.wood4); }
+  D.r(g, 0, 28, W, 4, C.wood2); D.r(g, 0, 28, W, 1, C.wood4);
+  D.r(g, 84, 22, 106, 2, '#2A2430');
+  for (const [x, c] of [[96, '#E8628A'], [136, '#F2C94C'], [176, '#5ACDE0']]) { D.r(g, x - 1, 24, 2, 3, '#2A2430'); D.poly(g, [[x - 4, 27], [x + 4, 27], [x + 6, 34], [x - 6, 34]], '#3A3442'); D.r(g, x - 5, 34, 11, 2, c); D.p(g, x - 4, 34, '#FFFFFF'); }
+  // padded wall: soft plum diamonds, so the drums do not wake the whole forest
+  D.r(g, 0, 32, W, 120, '#6E4A70');
+  for (let y = 36; y < 116; y += 14) for (let x = ((y - 36) / 14) % 2 ? 0 : -9; x < W; x += 18) { D.poly(g, [[x + 9, y], [x + 17, y + 7], [x + 9, y + 14], [x + 1, y + 7]], '#7A567C'); D.p(g, x + 9, y + 7, '#DCA438'); D.line(g, x + 3, y + 5, x + 8, y + 1, '#8A6690'); }
+  // wooden panels along the bottom of the wall
+  D.r(g, 0, 116, W, 36, C.wood3); D.r(g, 0, 116, W, 2, C.wood5); D.r(g, 0, 118, W, 1, C.wood2);
+  for (let x = 0; x < W; x += 16) { D.r(g, x, 119, 1, 33, C.wood2); D.r(g, x + 1, 119, 1, 33, C.wood4); }
+  // door back to the library (left)
+  D.r(g, 4, 88, 32, 64, C.wood1); planksV(g, 7, 92, 26, 60, 6, ['#A86A44', '#9A5E3A', '#B07448'], rnd, false); D.disc(g, 28, 122, 2, C.gold);
+  D.r(g, 4, 80, 32, 8, C.wood1); D.r(g, 5, 81, 30, 6, C.wood5); text3(g, 'LIBRARY', 5 + (30 - text3w('LIBRARY')) / 2, 82, '#5A2844');
+  // round window onto the forest (right)
+  D.disc(g, 246, 66, 21, C.wood2); D.disc(g, 246, 66, 18, '#BFE0EE');
+  leafMass(g, 238, 74, 11, 8, ['#36421B', '#5D6A3E', '#7A8A4C'], rnd, 16); leafMass(g, 256, 62, 8, 9, ['#36421B', '#5D6A3E', '#7A8A4C'], rnd, 12);
+  D.ell(g, 240, 56, 6, 2, '#FFFFFF'); D.ring(g, 246, 66, 18, C.wood1); D.ring(g, 246, 66, 21, C.wood4);
+  D.r(g, 245, 48, 2, 36, C.wood2); D.r(g, 228, 65, 36, 2, C.wood2);
+  // a shelf of records under the window
+  D.r(g, 218, 104, 62, 3, C.wood4); D.r(g, 218, 104, 62, 1, C.wood5);
+  ['#C8323C', '#3E5AA8', '#F2C94C', '#6F9A45', '#9A6AB0', '#E8893F', '#E98AA2'].forEach((c, i) => { const x = 221 + i * 8; D.r(g, x, 92, 7, 12, '#2A2430'); D.r(g, x + 1, 93, 5, 10, c); D.p(g, x + 3, 98, '#2A2430'); });
+  // floor: warm planks
+  D.r(g, 0, 152, W, 48, '#9C6B45');
+  for (let y = 152, r = 0; y < H; r++) { const hh = 6 + r * 2; D.r(g, 0, y, W, 1, '#7A4E33'); for (let x = (r % 2) * 20 - 10; x < W; x += 40) D.r(g, x, y, 1, hh, '#7A4E33'); y += hh; }
+  D.dith(g, 0, 152, W, 6, '#7A4E33', 1);
+  // the stage: a low wooden riser with a round rug
+  const [sx, ex] = MUS.stage;
+  D.r(g, sx, 142, ex - sx, 11, '#BD8C5E'); D.r(g, sx, 142, ex - sx, 1, '#E0B888'); for (let x = sx + 12; x < ex; x += 24) D.r(g, x, 143, 1, 10, '#A87A4E');
+  D.r(g, sx, 153, ex - sx, 7, C.wood2); D.r(g, sx, 153, ex - sx, 1, C.wood1); D.r(g, sx, 159, ex - sx, 1, C.wood0);
+  for (let x = sx + 6; x < ex; x += 14) D.twinkle(g, x, 156, 1, '#DCA438');
+  D.ell(g, 136, 148, 50, 4, '#A82A36'); D.ell(g, 136, 148, 46, 3, '#C8323C'); D.ell(g, 136, 148, 30, 2, '#E8686A');
+  // Bonk's very first drum: a soup pot, upside down, with two wooden spoons
+  drawPotDrum(g);
+  // the music stand (front right): where the practice quest lives
+  D.r(g, 231, 136, 2, 30, '#3A3442'); D.line(g, 232, 166, 225, 171, '#3A3442'); D.line(g, 232, 166, 239, 171, '#3A3442'); D.r(g, 231, 166, 2, 5, '#3A3442');
+  D.r(g, 220, 116, 24, 20, '#2A2430'); D.r(g, 221, 117, 22, 18, '#5A5462'); D.r(g, 219, 135, 26, 2, '#2A2430');
+  D.r(g, 223, 118, 18, 16, '#FFFDF4'); for (const y of [121, 125, 129]) D.r(g, 225, y, 14, 1, '#B0A090');
+  for (const [x, y] of [[227, 120], [231, 124], [235, 122], [229, 128], [236, 128]]) { D.r(g, x, y, 2, 2, C.ink); D.r(g, x + 1, y - 3, 1, 3, C.ink); }
+}
+function drawPotDrum(g) {
+  const [x, y] = MUS.pot;
+  D.ell(g, x, y, 8, 2, '#4A4452'); D.r(g, x - 8, y - 9, 17, 9, '#7E93A3'); D.r(g, x - 8, y - 9, 3, 9, '#A8BCC8'); D.ell(g, x, y - 9, 8, 2, '#5A6A7A');
+  D.r(g, x - 11, y - 4, 3, 2, '#5A6A7A'); D.r(g, x + 9, y - 4, 3, 2, '#5A6A7A');
+  D.line(g, x - 6, y - 10, x - 12, y - 15, '#9C6B45'); D.ell(g, x - 13, y - 16, 1, 1, '#C8946A'); D.line(g, x + 5, y - 10, x + 11, y - 15, '#9C6B45'); D.ell(g, x + 12, y - 16, 1, 1, '#C8946A');
+}
+// one drum seen from the front-top: shell, two hoops, a pale head on top
+function drawShell(g, cx, top, rx, hgt, shell, dy = 0) {
+  top += dy;
+  D.ell(g, cx, top + hgt, rx, 2, mix(shell, '#000000', 0.35)); D.r(g, cx - rx, top, rx * 2 + 1, hgt, shell); D.r(g, cx - rx, top, 2, hgt, mix(shell, '#FFFFFF', 0.3));
+  D.r(g, cx - rx, top + 1, rx * 2 + 1, 1, '#DCA438'); D.r(g, cx - rx, top + hgt - 1, rx * 2 + 1, 1, '#DCA438');
+  D.ell(g, cx, top, rx, 2, '#DCA438'); D.ell(g, cx, top, rx - 1, 1, '#F4EBD9');
+}
+// a piece of the kit jumps a pixel for a moment when it is hit
+function hitDy(S, k) { const h = S && S.kitHit && S.kitHit[k]; return h && T - h < 0.12 ? 1 : 0; }
+function drawKick(g, S) {
+  const dy = hitDy(S, 'kick'), [cx, cy] = [136, 132 + dy];
+  D.r(g, cx - 14, cy + 9, 3, 5, '#5A5462'); D.r(g, cx + 12, cy + 9, 3, 5, '#5A5462');
+  D.disc(g, cx, cy, 13, '#8C1E28'); D.disc(g, cx, cy, 12, '#DCA438'); D.disc(g, cx, cy, 11, '#C8323C'); D.disc(g, cx, cy, 9, '#F4EBD9');
+  D.ring(g, cx, cy, 9, '#E2D6C0'); D.twinkle(g, cx, cy, 3, '#F2B030'); D.p(g, cx, cy, '#FFFFFF'); D.p(g, cx - 5, cy - 5, '#FFFFFF');
+}
+function drawSnare(g, S) {
+  const dy = hitDy(S, 'snare');
+  D.r(g, 111, 136, 1, 10, '#7E93A3'); D.line(g, 111, 146, 106, 149, '#7E93A3'); D.line(g, 111, 146, 116, 149, '#7E93A3');
+  drawShell(g, 111, 130, 8, 6, '#E8EEF4', dy);
+}
+function drawHiHat(g, S) {
+  const dy = hitDy(S, 'hihat');
+  D.r(g, 94, 122, 1, 25, '#7E93A3'); D.line(g, 94, 147, 90, 150, '#7E93A3'); D.line(g, 94, 147, 98, 150, '#7E93A3');
+  D.ell(g, 94, 123 + dy, 8, 1, '#B8862E'); D.ell(g, 94, 121 + dy * 2, 8, 1, '#F2D27A'); D.p(g, 90, 121 + dy * 2, '#FFFBE0'); D.r(g, 94, 117, 1, 4, '#7E93A3');
+}
+function drawToms(g, S) {
+  D.r(g, 135, 112, 2, 9, '#7E93A3'); D.r(g, 126, 114, 20, 1, '#7E93A3');
+  drawShell(g, 125, 107, 6, 8, '#3E5AA8', hitDy(S, 'tom1')); drawShell(g, 147, 107, 6, 8, '#3E5AA8', hitDy(S, 'tom2'));
+}
+function drawCrash(g, S) {
+  const h = S && S.kitHit && S.kitHit.crash, k = h && T - h < 0.7 ? Math.round(Math.sin((T - h) * 30) * 2 * (1 - (T - h) / 0.7)) : 0;
+  D.r(g, 170, 104, 1, 43, '#7E93A3'); D.line(g, 170, 147, 165, 150, '#7E93A3'); D.line(g, 170, 147, 175, 150, '#7E93A3');
+  D.line(g, 159, 103 + k, 181, 103 - k, '#B8862E'); D.line(g, 160, 102 + k, 180, 102 - k, '#F2D27A'); D.p(g, 164, 102 + k, '#FFFBE0'); D.r(g, 169, 100, 3, 2, '#7E93A3');
+}
+function drawStool(g) {
+  D.r(g, 187, 138, 1, 9, '#7E93A3'); D.line(g, 187, 147, 182, 150, '#7E93A3'); D.line(g, 187, 147, 192, 150, '#7E93A3');
+  D.ell(g, 187, 137, 7, 2, '#2A2430'); D.ell(g, 187, 136, 7, 2, '#C8323C'); D.r(g, 183, 135, 4, 1, '#E8686A');
+}
+function drawDiscoBall(g, t) {
+  const x = 72, y = 48;
+  D.r(g, x, 32, 1, 9, '#5A5462'); D.disc(g, x, y, 7, '#7E93A3'); D.disc(g, x, y, 6, '#C8D4DC');
+  for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if ((i + j + 10) % 2 === 0 && Math.hypot(i, j) < 2.9) D.r(g, x + i * 2 - 1, y + j * 2 - 1, 2, 2, '#9AAABE');
+  const cols = ['#FFFFFF', '#F7B6C8', '#9AE8F0', '#FFE38A'];
+  for (let i = 0; i < 4; i++) { const a = t * 0.9 + i * 1.57; D.p(g, x + Math.round(Math.cos(a) * 4), y + Math.round(Math.sin(a * 1.3) * 4), cols[i]); }
+  // little lights drifting over the wall
+  for (let i = 0; i < 7; i++) { const a = t * 0.5 + i * 0.9; D.r(g, 44 + ((i * 37 + Math.round(t * 9)) % 200), 40 + Math.round((Math.sin(a) + 1) * 30), 2, 1, cols[i % 4]); }
+}
+function drawAmp(g, S) {
+  const h = S && S.kitHit && S.kitHit.amp, k = h && T - h < 0.3 ? 1 : 0;
+  D.r(g, 40, 122, 24, 38, C.ink); D.r(g, 41, 123, 22, 36, '#3A3442'); D.r(g, 41, 123, 22, 2, '#5A5462');
+  D.disc(g, 52, 133, 6 + k, '#1E1A24'); D.disc(g, 52, 133, 4 + k, '#5A5462'); D.disc(g, 52, 133, 1, '#9AAABE');
+  D.disc(g, 52, 149, 8 + k, '#1E1A24'); D.disc(g, 52, 149, 6 + k, '#5A5462'); D.disc(g, 52, 149, 2, '#9AAABE'); D.p(g, 61, 125, '#E8628A');
+}
+function drawBanner(g) {
+  D.line(g, 98, 40, 104, 46, '#8A7A60'); D.line(g, 174, 40, 168, 46, '#8A7A60');
+  D.r(g, 100, 45, 72, 14, C.ink); D.r(g, 101, 46, 70, 12, '#F2C94C'); D.r(g, 101, 46, 70, 2, '#FFE38A'); D.r(g, 101, 56, 70, 2, '#DCA438');
+  text3(g, 'THE SPARKEES', 101 + (70 - text3w('THE SPARKEES')) / 2, 50, '#8C1E28');
+  D.twinkle(g, 105, 51, 1, '#C8323C'); D.twinkle(g, 167, 51, 1, '#C8323C');
+}
+function drawGuitar(g) {
+  const x = 204, y = 92;
+  D.r(g, x - 1, y - 34, 3, 4, '#2A2430'); D.r(g, x, y - 30, 1, 24, '#7A4E33'); D.r(g, x - 1, y - 30, 1, 24, '#5A3826');
+  D.disc(g, x, y, 7, C.ink); D.disc(g, x, y, 6, '#E8893F'); D.disc(g, x, y - 8, 4, C.ink); D.disc(g, x, y - 8, 3, '#E8893F'); D.disc(g, x, y - 2, 2, '#3A2016'); D.r(g, x - 3, y + 3, 7, 1, '#3A2016'); D.p(g, x - 3, y - 3, '#FFC890');
+  D.r(g, x + 1, y - 30, 1, 34, '#E98AA2');
+}
+function drawKeys(g, S) {
+  const h = S && S.kitHit && S.kitHit.keys, dn = h && T - h < 0.25 ? Math.floor((T - h) * 40) % 9 : -1;
+  D.r(g, 250, 142, 3, 18, C.wood1); D.r(g, 277, 142, 3, 18, C.wood1);
+  D.r(g, 247, 132, 36, 11, C.ink); D.r(g, 248, 133, 34, 4, '#C8323C'); D.r(g, 248, 133, 34, 1, '#E8686A'); D.r(g, 248, 137, 34, 5, '#FFFDF4');
+  for (let i = 0; i < 9; i++) { D.r(g, 251 + i * 4, 137, 1, 5, '#CBBCA3'); if (i === dn) D.r(g, 248 + i * 4, 138, 3, 4, '#FFE38A'); if (i % 7 !== 2 && i % 7 !== 6 && i < 8) D.r(g, 250 + i * 4, 137, 2, 3, C.ink); }
+}
+const MUSIC_ITEMS = {
+  kick: { draw: (g, S) => drawKick(g, S), at: [136, 132] },
+  snare: { draw: (g, S) => drawSnare(g, S), at: [111, 130] },
+  hihat: { draw: (g, S) => drawHiHat(g, S), at: [94, 124] },
+  toms: { draw: (g, S) => drawToms(g, S), at: [136, 110] },
+  crash: { draw: (g, S) => drawCrash(g, S), at: [170, 106] },
+  stool: { draw: (g) => drawStool(g), at: [187, 140] },
+  shades: { draw: () => {}, at: [150, 176] },
+  discoball: { draw: (g) => drawDiscoBall(g, T), at: [72, 50], thumb: (g) => { D.disc(g, 40, 30, 7, '#7E93A3'); D.disc(g, 40, 30, 6, '#C8D4DC'); for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if ((i + j + 10) % 2 === 0 && Math.hypot(i, j) < 2.9) D.r(g, 40 + i * 2 - 1, 30 + j * 2 - 1, 2, 2, '#9AAABE'); D.r(g, 40, 18, 1, 5, '#5A5462'); D.p(g, 37, 27, '#FFFFFF'); } },
+  amp: { draw: (g, S) => drawAmp(g, S), at: [52, 140] },
+  banner: { draw: (g) => drawBanner(g), at: [136, 52] },
+  guitar: { draw: (g) => drawGuitar(g), at: [204, 84] },
+  keys: { draw: (g, S) => drawKeys(g, S), at: [265, 138] },
+};
+ROOM_ITEMS.music = MUSIC_ITEMS;
+// the toms hang off the bass drum, so draw them after it no matter which came first
+function musicDrawOrder(list) { const o = ['banner', 'discoball', 'guitar', 'amp', 'keys', 'stool', 'crash', 'hihat', 'kick', 'toms', 'snare']; return list.slice().sort((a, b) => o.indexOf(a) - o.indexOf(b)); }
+// the glow on the music stand once the room is awake
+function drawStandGlow(g, k) { if (k > 0) D.glow(g, MUS.stand[0], MUS.stand[1], 16, '#FFE38A', 0.18 * k, 3); }
+
+// ===================== The Music Room (Bonk) =====================
+Object.assign(SFX, {
+  kick() { AU.tone({ f: 120, slide: 45, d: 0.22, type: 'sine', v: 0.6 }); AU.noise({ d: 0.04, v: 0.2, f: 300 }); },
+  snare() { AU.noise({ d: 0.16, v: 0.35, f: 2200, type: 'highpass' }); AU.tone({ f: 190, slide: 150, d: 0.09, type: 'triangle', v: 0.25 }); },
+  hat() { AU.noise({ d: 0.05, v: 0.16, f: 7000, type: 'highpass' }); },
+  tom(p) { AU.tone({ f: p || 170, slide: (p || 170) * 0.6, d: 0.22, type: 'sine', v: 0.45 }); AU.noise({ d: 0.03, v: 0.1, f: 500 }); },
+  crash() { AU.noise({ d: 1.1, v: 0.22, f: 5000, type: 'highpass' }); AU.noise({ d: 0.5, v: 0.12, f: 3000, type: 'bandpass', q: 0.6 }); },
+  pot() { AU.tone({ f: 620, d: 0.25, type: 'triangle', v: 0.16 }); AU.tone({ f: 933, d: 0.18, type: 'sine', v: 0.1 }); AU.noise({ d: 0.03, v: 0.15, f: 3000, type: 'highpass' }); },
+  strum() { ['E4', 'A4', 'D5', 'G5'].forEach((n, i) => AU.tone({ f: n, t: i * 0.04, d: 0.5, type: 'triangle', v: 0.07 })); },
+});
+// hit one piece of the kit: the sound, and a little jump in the picture
+const KIT_SFX = { kick: ['kick'], snare: ['snare'], hihat: ['hat'], tom1: ['tom', 190], tom2: ['tom', 140], crash: ['crash'], pot: ['pot'] };
+function playKit(S, k) {
+  const own = { tom1: 'toms', tom2: 'toms' }[k] || k;
+  if (k !== 'pot' && !save.items.music.includes(own)) k = 'pot';
+  const [name, p] = KIT_SFX[k];
+  AU.sfx(name, p);
+  S.kitHit[k] = T;
+  if (k === 'pot') S.potHit = T;
+}
+SCENES.music = {
+  song: 'drab', walk: [40, 172, 262, 194], room: 'music', host: 'bonk',
+  enter(o = {}) {
+    save.lastRoom = 'music';
+    this.alive = bgOf('musAlive', W, H, paintMusic);
+    this.drab = bgOf('musDrab', W, H, (g) => { g.drawImage(recolor(this.alive, drab), 0, 0); });
+    const awake = !!save.flags.musicAwake;
+    this.reveal = awake ? 999 : 0; this.song = awake ? 'warm' : 'drab';
+    this.st = {}; this.presents = null; this.choosing = false; this.kitHit = {}; this.potHit = 0; this.standK = awake ? 1 : 0;
+    zoe.visible = true;
+    if (o.arrive) { zoe.x = 44; zoe.y = 188; zoe.face(1); } else { zoe.x = 150; zoe.y = 188; zoe.face(1); }
+    this.bonk = new Sparkee({ r: 6, seed: 53, x: 196, y: 182, name: 'bonk', acc: 'sticks' });
+    this.bonk.glow = awake ? 1 : 0.22; this.bonk.look = zoe;
+    if (!save.flags.bonkMet) { this.bonk.visible = false; this.bonk.x = 86; this.bonk.y = 150; }
+    this.sps = makeSparkees([{ x: 70, y: 186, seed: 33 }, { x: 104, y: 190, seed: 39 }]);
+    this.sps.forEach((s, i) => { s.visible = awake; s.look = zoe; s.mode = 'wander'; s.speed = 20; s.area = [[48, 176, 96, 194], [90, 180, 140, 196]][i]; });
+    this.actors = [zoe, this.bonk, ...this.sps];
+    applyWearables(this);
+    const self = this;
+    const canPractice = () => save.flags.bonkMet && !practicedToday() && !self.presents && !save.pending;
+    hints = [
+      { x: MUS.stand[0], y: MUS.stand[1], strong: true, when: () => canPractice() && practiceLeft() !== 0 },
+      { x: MUS.stand[0], y: MUS.stand[1], strong: true, off: 0.4, when: () => canPractice() && practiceLeft() === 0 },
+      { x: 132, y: 186, strong: true, when: () => !!self.presents && !self.choosing },
+    ];
+    const line = (key, lines) => async () => { await say('n', cycle(lines, key, self.st)); };
+    this.hotspots = [
+      { rect: [2, 80, 36, 74], stand: [44, 188], act: () => self.toLibrary() },
+      { rect: [224, 44, 46, 44], stand: [240, 184], face: 'front', act: line('win', ['A round window. The forest is right outside. The trees are tapping their branches.', 'A bird lands on the window. It bobs its head. It has rhythm.']) },
+      { rect: [218, 90, 62, 16], stand: [246, 184], face: 'front', act: line('rec', ['A shelf of records. Every one is a different color.', 'One record is called "Greg Sings the Hits." There is one hit. It is called "Greg."']) },
+      { rect: [40, 34, 200, 80], stand: [150, 184], face: 'front', act: line('wall', ['The wall is soft, like a pillow. So the drums do not wake up the whole forest.', 'You poke the wall. Boing. You poke it again. Boing.']) },
+      { rect: [68, 140, 140, 20], stand: [150, 184], face: 'front', act: line('stage', ['The stage. Every band needs one. Even a band with one pot.', 'You stand very still and listen. The stage is humming. It wants a beat.']) },
+      { rect: [67, 128, 26, 22], stand: [84, 176], face: 'front', act: async () => {
+        playKit(self, 'pot');
+        await say('n', cycle(['CLANG. It is a soup pot. Bonk plays it with two wooden spoons.', 'CLANG. Somewhere, Chef Noodle is looking for this pot.', 'CLANG. Honestly? Not a bad sound.'], 'pot', self.st));
+      } },
+      ...musicItemSpots(self),
+      { rect: [216, 112, 32, 60], stand: [208, 184], face: 1, act: () => self.stand() },
+      { hit: (x, y) => self.bonk.visible && Math.hypot(self.bonk.x - x, self.bonk.y - 8 - y) < 12, when: () => !self.presents, stand: () => [clamp(self.bonk.x - 22, 40, 250), clamp(self.bonk.y, 172, 194)], act: () => self.talkBonk() },
+      { hit: (x, y) => self.sps.some((s) => s.visible && Math.hypot(s.x - x, s.y - 5 - y) < 9), when: () => !self.presents, act: async () => {
+        const s = self.sps.filter((q) => q.visible).sort((a, b) => Math.hypot(a.x - self._tapX, a.y - self._tapY) - Math.hypot(b.x - self._tapX, b.y - self._tapY))[0];
+        s.jump(70); bubble(s, cycle(['I play the triangle!', 'I am the dancer. Watch! ...That was it.', 'One, two, three, four!', 'I lost my tuba. It is very big. I do not know how.'], 'spk', self.st), 1600, true);
+        await sleep(400);
+      } },
+      Presents.hotspot(self),
+    ];
+  },
+  async toLibrary() {
+    if (this.presents) { await say('bonk', 'WAIT! Your present!'); return; }
+    AU.sfx('creak');
+    await fadeOut(400);
+    goScene('library', { from: 'music' });
+  },
+  async talkBonk() {
+    const B = this.bonk;
+    B.expr = 'happy';
+    const left = practiceLeft();
+    if (left !== null && left > 0) await say('bonk', `Your timer is going! ${Math.ceil(left / 60000)} more ${Math.ceil(left / 60000) === 1 ? 'minute' : 'minutes'}. Go play! Bonk will watch the clock.`);
+    else if (left === 0 && !practicedToday()) await say('bonk', 'Ding! Ten minutes! Tap the music stand and tell Bonk all about it.');
+    else await say('bonk', cycle([
+      'Bonk. Like the sound. Bonk!',
+      'A drummer is the clock of the band. But a clock that goes BOOM.',
+      'Practice is just playing the same thing until your hands know it by heart.',
+      'Greg wants to join the band. He plays the triangle. He only knows one note. It is the only note.',
+      practicedToday() ? 'You practiced today! Bonk is still dancing about it.' : 'The music stand has your practice for today. Tap it!',
+    ], 'bonk', this.st));
+    B.expr = 'norm';
+  },
+  // the music stand: today's practice
+  async stand() {
+    if (!save.flags.bonkMet) return;
+    if (this.presents || save.pending) { await say('bonk', 'Open your present first!'); return; }
+    const r = await openPracticeCard();
+    if (r === 'timer') { await this.tellPractice('timer'); return; }
+    if (r === 'started') { this.bonk.expr = 'star'; this.bonk.jump(110); await say('bonk', 'The timer is going! Go, go, go! Play your drums! Come back when it dings.'); this.bonk.expr = 'norm'; return; }
+    if (r === 'said' || r === 'lesson') {
+      const c = await ask('bonk', r === 'lesson' ? 'A drum lesson! Did you play for ten whole minutes?' : 'You already practiced? For ten whole minutes?', ['Yes! Ten whole minutes!', 'Not yet.']);
+      if (c === 1) { await say('bonk', 'No rush! The music stand has a timer. Tap it when you are ready to play.'); return; }
+      await this.tellPractice(r);
+      return;
+    }
+    if (r === 'free') await freeChoice('music');
+  },
+  async tellPractice(how) {
+    const B = this.bonk;
+    if (Math.hypot(zoe.x - 208, zoe.y - 184) > 6) await zoe.walkTo(208, 184);
+    zoe.face(-1);
+    await B.goto(182, 186, 50); B.look = zoe;
+    B.expr = 'star'; B.jump(110); AU.sfx('cheer');
+    await say('bonk', how === 'lesson' ? 'A LESSON! With a real drum teacher! Tell Bonk everything.' : 'TEN MINUTES! Bonk heard it through the floor! Tell Bonk everything.');
+    const rec = { how, at: Date.now() };
+    const P = PRACTICE.played;
+    rec.played = await openPicker(P.q, P.options); AU.sfx('sparkle'); B.expr = 'happy';
+    const lines = P.react[rec.played] || ['Ooh!', 'Bonk likes it.'];
+    await say('bonk', lines[0]); await say('bonk', lines[1]);
+    rec.feel = await openFeelingPicker(PRACTICE.feels, 'How did practice feel?'); AU.sfx('sparkle');
+    const fl = PRACTICE.feelReact[rec.feel]; B.expr = rec.feel === 'tricky' ? 'norm' : 'happy';
+    await say('bonk', fl[0]); await say('bonk', fl[1]);
+    await this.drumMagic(rec);
+  },
+  async solo() {
+    const B = this.bonk;
+    B.drumming = true; B.hop(true);
+    const beat = [['kick', 0], ['hihat', 200], ['snare', 400], ['hihat', 600], ['kick', 800], ['kick', 1000], ['snare', 1200], ['tom1', 1400], ['tom2', 1550], ['kick', 1700], ['crash', 1700]];
+    for (const [k, t] of beat) setTimeout(() => { playKit(this, k); if (k === 'kick' || k === 'crash') burst(MUS.kit[0], MUS.kit[1] - 10, 5, { speed: 30, c: '#FFE38A', extra: { layer: 'front' } }); }, t);
+    await sleep(2300);
+    B.drumming = false; B.hop(false);
+  },
+  async drumMagic(rec) {
+    const B = this.bonk, first = this.reveal < 340;
+    zoe.mode = 'cheer';
+    AU.sfx('whoosh');
+    await streamMagic([zoe.x, zoe.y - 24], MUS.kit, 30, { colors: ['#E8628A', '#F2C94C', '#5ACDE0'] });
+    AU.sfx('fwoomp');
+    if (first) await wakeRoom(this, MUS.kit[0], MUS.kit[1], [B]);
+    else { FX.flashColor = '#FFE9A8'; tween(600, (k) => { FX.flash = 0.4 * (1 - k); }); burst(MUS.kit[0], MUS.kit[1], 24, { speed: 50, c: '#FFD84A', up: 20, extra: { layer: 'front' } }); await sleep(600); }
+    tween(800, (k) => { this.standK = k; });
+    zoe.mode = 'front';
+    // remember the practice
+    const day = todayKey();
+    save.practiceDays[day] = { how: rec.how, played: rec.played, feel: rec.feel };
+    const keys = Object.keys(save.practiceDays).sort(); while (keys.length > 120) delete save.practiceDays[keys.shift()];
+    save.practice = null; save.counts.music = (save.counts.music || 0) + 1;
+    logDone('music', { timer: 'Drum practice (10-minute timer)', said: 'Drum practice (said she practiced)', lesson: 'Drum lesson' }[rec.how]);
+    const epicUp = epicAuto('drum');
+    persist(); updateHud();
+    if (first) {
+      save.flags.musicAwake = true; persist();
+      AU.sfx('pop');
+      for (const [i, s] of this.sps.entries()) { s.visible = true; s.glow = 1; s.x = 30; s.y = 188; s.mode = 'goto'; await sleep(250); s.jump(110); s.goto([70, 104][i], [186, 190][i], 70); }
+      bubble(this.sps[0], 'Is that a BEAT?!', 1800, true);
+      await sleep(1500);
+      B.expr = 'star';
+      await say('bonk', 'The music room is ALIVE! The band is back! Well. Two of them. And a pot.');
+      this.sps.forEach((s, i) => { s.mode = 'wander'; s.area = [[48, 176, 96, 194], [90, 180, 140, 196]][i]; });
+    }
+    B.expr = 'happy';
+    await B.goto(186, 176, 60);
+    await say('bonk', cycle(['Your practice gave Bonk a beat. Listen!', 'Bonk has to play. Bonk cannot hold it in!', 'That practice went right into the drums. Watch this!'], 'solo', this.st));
+    await this.solo();
+    const n = save.counts.music;
+    if (n > 1 && n % 5 === 0) await say('bonk', `That is ${n} practices! Your hands are getting so smart.`);
+    if (epicUp) await say('bonk', 'And a new star on your Epic Quest! Tap the gold button to see.');
+    await this.reward({ practice: true });
+  },
+  // practice brings back the drum kit, one piece at a time (plus other treasures);
+  // an "own idea" brings a treasure, but kit pieces only come from practice
+  async reward(o = {}) {
+    if (this.presents) return;
+    const kit = ['kick', 'snare', 'hihat', 'toms', 'crash', 'stool'];
+    const left = ROOM_POOL('music').filter((k) => !save.items.music.includes(k));
+    const kitLeft = shuffle(left.filter((k) => kit.includes(k))), other = shuffle(left.filter((k) => !kit.includes(k)));
+    let items;
+    if (!o.practice) items = other.slice(0, 3);
+    else if (kitLeft.length === kit.length) items = ['kick', 'snare', 'hihat'];
+    else items = shuffle([...kitLeft.slice(0, 1), ...shuffle([...kitLeft.slice(1), ...other]).slice(0, 2)]);
+    const ok = Presents.offer(this, 'music', [[110, 192], [132, 196], [154, 192]], { items });
+    if (!ok) {
+      await say('bonk', o.practice ? 'The band has every instrument Bonk can think of!' : 'Bonk is all out of treasures for that. The drum kit pieces only come from practice!');
+      await say('bonk', 'So here is the best present: a drum solo, just for you.');
+      await this.solo();
+      return this.afterPresent();
+    }
+    await zoe.walkTo(86, 188); zoe.face(1);
+    await say('bonk', cycle(['Presents! A piece of the band is coming back. Tap them!', 'Thank-you presents! Bonk wrapped them with his sticks. Tap them!'], 'thx', this.st));
+  },
+  async onPlaced(item) {
+    const B = this.bonk;
+    AU.sfx('twinkle');
+    const hit = { kick: 'kick', snare: 'snare', hihat: 'hihat', toms: 'tom1', crash: 'crash' }[item];
+    if (hit) {
+      await B.goto(clamp(MUSIC_ITEMS[item].at[0] + 20, 60, 220), 174, 70);
+      B.drumming = true; playKit(this, hit); if (item === 'toms') setTimeout(() => playKit(this, 'tom2'), 180);
+      await sleep(500); B.drumming = false; B.expr = 'star';
+      await say('bonk', { kick: 'BOOM! A real bass drum! Goodbye, soup pot. (Bonk is keeping the soup pot.)', snare: 'CRACK! A snare drum! Bonk has goosebumps. Bonk is one big goosebump.', hihat: 'Tss! Tss! A hi-hat! Now Bonk can keep time like a real clock.', toms: 'DUM! DOOM! Tom-toms! They roll like thunder down a staircase.', crash: 'KSSSHHH! A crash cymbal! Bonk has waited 300 years to do that.' }[item]);
+    } else if (item === 'shades') { for (const s of [B, ...this.sps]) { s.jump(100); burst(s.x, s.y - 10, 8, { speed: 20, c: '#7E93A3', extra: { layer: 'front' } }); } await say('bonk', 'Sunglasses for the whole band! Nobody can see anything. Everybody looks great.'); }
+    else if (item === 'stool') await say('bonk', 'A throne! Bonk is a king now. King Bonk the Loud.');
+    else if (item === 'banner') await say('bonk', 'THE SPARKEES! The band has a name! Bonk voted for "Bonk and the Bonks." Bonk lost.');
+    else await Presents.admire(this, item, ['Ooh!', 'So loud!', 'So shiny!']);
+    await this.afterPresent();
+  },
+  async afterPresent() {
+    const B = this.bonk;
+    B.expr = 'happy';
+    const kit = ['kick', 'snare', 'hihat', 'toms', 'crash', 'stool'], have = kit.filter((k) => save.items.music.includes(k)).length;
+    if (have === kit.length && !save.flags.kitDone) { save.flags.kitDone = true; persist(); await say('bonk', 'Look! A WHOLE drum kit! You built it. One practice at a time.'); }
+    else if (have < kit.length) await say('bonk', `The drum kit has ${have} of ${kit.length} pieces. Every practice brings back more of the band.`);
+    await say('bonk', practicedToday() ? 'The music stand is resting now. New practice tomorrow!' : 'And the music stand still has your practice for today!');
+    B.expr = 'norm';
+    await B.goto(196, 182, 50);
+  },
+  drawBg(g) {
+    drawReveal(g, this.drab, this.alive, MUS.kit[0], MUS.kit[1], this.reveal);
+    if (this.reveal >= 340) drawStandGlow(g, this.standK * (practicedToday() ? 0.3 : 1));
+    const R = MUSIC_ITEMS;
+    for (const k of musicDrawOrder(save.items.music)) { const it = R[k]; if (it) it.draw(g, this); }
+    if (this.potHit && T - this.potHit < 0.12) { D.r(g, MUS.pot[0] - 9, MUS.pot[1] - 12, 19, 1, '#FFFFFF'); }
+    if (this.presents) for (const p of this.presents) if (!p.gone) drawPresent(g, p.x, p.y, p.wrap, p.ribbon, p.lid);
+  },
+  drawFg() {},
+  update(dt) {
+    if (this.reveal < 340 && Math.random() < dt * 1.5) emit({ kind: 'mote', x: 20 + Math.random() * 250, y: 40 + Math.random() * 110, life: 5, c: '#B8B2C4', a: 0.6 });
+  },
+  start(o = {}) {
+    if (!save.flags.bonkMet) {
+      cut(async () => {
+        FX.fade = 1; await fadeIn(500);
+        await zoe.walkTo(120, 188); zoe.face(-1);
+        await narrate('A music room!', 'There is a stage, a music stand, and a wall as soft as a pillow.', 'But everything is grey. And it is very, very quiet.');
+        const B = this.bonk;
+        AU.sfx('pot'); this.potHit = T; this.kitHit.pot = T;
+        await sleep(500);
+        B.visible = true; AU.sfx('pop'); B.jump(150);
+        await B.goto(96, 180, 60);
+        B.expr = 'star';
+        await say('bonk', 'BOOM! ...Sorry. That was my mouth. I do not have a drum.');
+        B.expr = 'happy';
+        await say('bonk', 'I am Bonk. I am the drummer of the Sparkee band.');
+        B.expr = 'sad';
+        await say('bonk', 'When the magic faded, our instruments faded too. All I have is this soup pot. I borrowed it from Chef Noodle. He does not know.');
+        B.expr = 'happy';
+        await say('bonk', 'But YOU are learning the drums! Greg told me. Greg tells everybody everything.');
+        await say('bonk', 'Here is the thing. A music room gets its magic from PRACTICE. Ten minutes of real drumming, out in the human world.');
+        await say('bonk', 'Play the things your teacher shows you. Every time you practice, a piece of the band comes back.');
+        await say('bonk', 'The music stand has a timer. Tap it!');
+        save.flags.bonkMet = true; persist();
+        await B.goto(196, 182, 60);
+      });
+    } else if (save.pending && save.pending.at === 'music') {
+      cut(async () => { FX.fade = 1; await fadeIn(500); await say('bonk', 'Your present is still here!'); await this.reward(); });
+    } else if (o.tell === 'music') {
+      cut(async () => { FX.fade = 1; await fadeIn(500); await zoe.walkTo(208, 184); zoe.face(1); await this.stand(); });
+    } else cut(async () => { FX.fade = 1; await fadeIn(500); await maybeResumeQuest(); });
+  },
+};
+// tap the instruments you have earned to play them
+function musicItemSpots(S) {
+  const has = (k) => () => save.items.music.includes(k);
+  const play = (k, more) => async () => { playKit(S, k); S.bonk.jump(50); if (more) await more(); else await sleep(120); };
+  return [
+    { rect: [240, 128, 44, 30], when: has('keys'), stand: [250, 184], face: 'front', act: async () => { S.kitHit.keys = T; ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => AU.tone({ f: n, t: i * 0.09, d: 0.3, type: 'triangle', v: 0.09 })); await sleep(300); } },
+    { rect: [38, 120, 28, 42], when: has('amp'), stand: [70, 184], act: async () => { S.kitHit.amp = T; AU.sfx('kick'); await say('n', cycle(['The giant speaker goes THUMP. You feel it in your tummy.', 'You say "hello" into the speaker. It says "HELLO" back. Much bigger.'], 'amp', S.st)); } },
+    { rect: [196, 56, 16, 46], when: has('guitar'), stand: [204, 184], face: 'front', act: async () => { AU.sfx('strum'); await say('n', cycle(['Strum! Three strings sing. The yarn one goes "fwip."', 'The tiny guitar is just the right size for a Sparkee. Or for one of your fingers.'], 'gtr', S.st)); } },
+    { rect: [62, 38, 22, 22], when: has('discoball'), stand: [80, 184], face: 'front', act: async () => { AU.sfx('twinkle'); await say('n', cycle(['The disco ball spins. Tiny lights swim across the wall like fish.', 'A Sparkee tries to catch one of the lights. It will be busy for a while.'], 'disco', S.st)); } },
+    { rect: [100, 44, 72, 16], when: has('banner'), stand: [136, 184], face: 'front', act: async () => { await say('n', cycle(['THE SPARKEES. It took them a long time to think of that name.', 'Under the big letters, tiny letters say: "featuring Greg, on triangle."'], 'ban', S.st)); } },
+    { rect: [179, 130, 17, 20], when: has('stool'), stand: [188, 176], face: 'front', act: async () => { await say('n', cycle(['The drum throne. It spins! Wheee.', 'You are not allowed to sit on the throne. You sit on the throne. It is great.'], 'stool', S.st)); } },
+    { rect: [160, 98, 22, 16], when: has('crash'), stand: [170, 176], face: 'front', act: play('crash') },
+    { rect: [118, 104, 16, 14], when: has('toms'), stand: [126, 176], face: 'front', act: play('tom1') },
+    { rect: [140, 104, 16, 14], when: has('toms'), stand: [146, 176], face: 'front', act: play('tom2') },
+    { rect: [122, 118, 28, 28], when: has('kick'), stand: [136, 176], face: 'front', act: play('kick') },
+    { rect: [102, 126, 18, 14], when: has('snare'), stand: [112, 176], face: 'front', act: play('snare') },
+    { rect: [85, 116, 18, 12], when: has('hihat'), stand: [96, 176], face: 'front', act: play('hihat') },
+  ];
+}
+
 // ===================== HUD =====================
 function updateHud(newQuest) {
   const onTitle = scene === SCENES.title;
@@ -6327,11 +7157,21 @@ function updateHud(newQuest) {
   if (newQuest) { q.classList.remove('pulse'); void q.offsetWidth; q.classList.add('pulse'); }
   $('#hMusic').classList.toggle('off', !AU.musicOn);
   $('#hMap').hidden = save.stage !== 'done';
+  // the gold button: an Epic Quest from a grown-up (or the trophies from old ones)
+  const e = save.epic, he = $('#hEpic');
+  he.hidden = save.stage !== 'done' || !(e || (save.epicDone || []).length);
+  he.classList.toggle('glow', !!e && (e.state === 'won' || !e.seen || e.n >= e.total));
 }
 function mountHud() {
   $('#hQuest').append(pixImg(ICONS.scroll, 1, 'hicon'));
   $('#hMusic').append(pixImg(ICONS.note, 1, 'hicon'));
   $('#hMap').append(pixImg(ICONS.e_map, 1, 'hicon'));
+  $('#hEpic').append(pixImg(ICONS.e_trophy, 1, 'hicon'));
+  $('#hEpic').addEventListener('click', () => {
+    if (isBusy() || Dlg.active || Modal.open || scene === SCENES.title) return;
+    AU.sfx('page');
+    openEpic();
+  });
   $('#hMap').addEventListener('click', async () => {
     if (isBusy() || Dlg.active || Modal.open || scene === SCENES.title) return;
     AU.sfx('page');
@@ -6345,6 +7185,7 @@ function mountHud() {
     if (!list.length) return;
     const pick = list.length === 1 ? list[0] : await openQuestChooser(list);
     if (!pick) return;
+    if (pick.kind === 'music') return goTell('music');
     const r = await openInProgress(pick.kind, pick.q);
     if (r === 'done') goTell(pick.kind);
     else if (r === 'working') goWorking();
@@ -6396,11 +7237,18 @@ function activeQuests() {
   if (save.active && save.active.read) out.push({ kind: 'read', q: readQuest(save.active.read) });
   if (save.active && save.active.art) out.push({ kind: 'art', q: artQuest(save.active.art) });
   if (save.active && save.active.food) out.push({ kind: 'food', q: foodQuest(save.active.food) });
+  // a practice timer that is running (or has rung) counts as a quest in progress
+  if (!practicedToday() && practiceLeft() !== null) out.push({ kind: 'music', q: PRACTICE });
   return out;
 }
 // "I did it!" from the quest scroll: go to the right room and start telling
 const TELL_SPOT = { read: [134, 186], art: [144, 186], food: [150, 186] };
 async function goTell(kind) {
+  if (kind === 'music') {
+    if (scene === SCENES.music) return runHotspot({ stand: [208, 184], face: 1, act: () => scene.stand() });
+    await fadeOut(400);
+    return goScene('music', { tell: 'music' });
+  }
   const room = roomOf(kind);
   if (save.stage === 'quest') {
     if (scene !== SCENES.library) { await fadeOut(400); goScene('library'); return; }
@@ -6434,16 +7282,26 @@ async function openQuestBoard(kind) {
   const dots = h('div', { class: 'bprog' }, ids.map((_, i) => h('i', { class: i < n ? 'on' : '' })), h('span', {}, n >= ids.length ? 'All done for today! New quests tomorrow.' : `${n} of ${ids.length} done today`));
   const x = h('button', { class: 'ghostbtn', type: 'button' }, 'Close');
   x.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
-  const node = card('board ' + kind, h('div', { class: 'qkicker' }, `Today's quests from the ${WHERE_OF[kind]}`), row, dots, x);
+  // one "my own idea" a day: something she did by herself that fits this room
+  let own = null;
+  if (save.stage === 'done') {
+    if (d.free[kind]) own = h('div', { class: 'bown used' }, '✓ You told us your own idea today!');
+    else { own = h('button', { class: 'bown', type: 'button' }, pixImg(ICONS.e_pencil, 0.7), 'I did something else, all on my own!'); own.addEventListener('click', () => { AU.sfx('page'); Modal.close('__own'); }); }
+  }
+  const node = card('board ' + kind, h('div', { class: 'qkicker' }, `Today's quests from the ${WHERE_OF[kind]}`), row, dots, own, x);
   AU.sfx('page');
-  return Modal.show(node, 'dim');
+  const pick = await Modal.show(node, 'dim');
+  if (pick !== '__own') return pick;
+  BOARD_QUIET = true;
+  await freeChoice(kind);
+  return null;
 }
 async function openQuestChooser(list) {
   const node = card('chooser', h('div', { class: 'ptitle' }, 'Which quest?'));
   const row = h('div', { class: 'chrow' });
   for (const it of list) {
-    const ic = { read: ICONS.openbook, art: ICONS.e_splash, food: ICONS.e_spoon }[it.kind];
-    const b = h('button', { class: 'chbtn', type: 'button' }, pixImg(ic, 1.4), h('span', { class: 'chk' }, `From the ${WHERE_OF[it.kind]}`), h('span', { class: 'cht' }, it.q.title));
+    const ic = { read: ICONS.openbook, art: ICONS.e_splash, food: ICONS.e_spoon, music: ICONS.e_drum }[it.kind];
+    const b = h('button', { class: 'chbtn', type: 'button' }, pixImg(ic, 1.4), h('span', { class: 'chk' }, `From the ${WHERE_OF[it.kind] || 'music stand'}`), h('span', { class: 'cht' }, it.q.title));
     b.addEventListener('click', () => { AU.sfx('tap'); Modal.close(it); });
     row.append(b);
   }
@@ -6745,6 +7603,7 @@ function boot() {
   for (const [k] of ANIMALS) ICONS['a_' + k] = animalIcon(k);
   makeIcons2();
   makeIcons3();
+  makeIcons4();
   zoe.rebuild();
   mountHud();
   layout();
@@ -6753,7 +7612,7 @@ function boot() {
   $('#bNew').addEventListener('click', (e) => { e.stopPropagation(); $('#confirm').hidden = false; $('#tbtns').hidden = true; });
   $('#bYes').addEventListener('click', (e) => { e.stopPropagation(); wipeSave(); migrateSave(); for (const k in BG) if (k.startsWith('forest')) delete BG[k]; $('#tbtns').hidden = false; begin(); });
   $('#bNo').addEventListener('click', (e) => { e.stopPropagation(); $('#confirm').hidden = true; $('#tbtns').hidden = false; });
-  $('#bGrown').addEventListener('click', (e) => { e.stopPropagation(); AU.init(); openGrownups(); });
+  $('#bGrown').addEventListener('click', (e) => { e.stopPropagation(); AU.init(); openGrownMenu(); });
   $('#bAnyway').addEventListener('click', () => { playAnyway = true; layout(); });
   document.addEventListener('visibilitychange', () => {
     if (!AU.ctx) return;
@@ -6857,9 +7716,11 @@ let RESUME_CHECK = false;
 async function maybeResumeQuest() {
   if (!RESUME_CHECK) return;
   RESUME_CHECK = false;
+  if (await maybeNews()) return;
   const list = activeQuests();
   if (!list.length || save.stage !== 'done') return;
-  const here = list.find((x) => roomOf(x.kind) === scene.room) || list.find((x) => x.kind === save.lastStarted) || list[0];
+  const here = list.find((x) => (x.kind === 'music' ? 'music' : roomOf(x.kind)) === scene.room) || list.find((x) => x.kind === save.lastStarted) || list[0];
+  if (here.kind === 'music') { if (scene.room === 'music') { await zoe.walkTo(208, 184); zoe.face(1); await scene.stand(); } else if (practiceLeft() === 0) await say('n', 'Ding! Your drum practice timer is done. Tap the scroll to tell Bonk!'); return; }
   const r = await openInProgress(here.kind, here.q);
   if (r === 'working') return goWorking();
   if (r === 'done') {
@@ -6869,8 +7730,8 @@ async function maybeResumeQuest() {
 }
 
 // ---------------- The map ----------------
-const MAP_ORDER = ['hall', 'forest', 'library', 'tower', 'studio', 'bath', 'kitchen'];
-const MAP_BG = { hall: ['hall', paintHall], forest: ['forestR', (g) => paintForest(g, true)], library: ['libAlive', paintLibrary], tower: ['towerAlive', paintTower], studio: ['stuAlive', (g) => { paintStudio(g); drawClothesline(g); }], bath: ['bathAlive', paintBath], kitchen: ['kitAlive', paintKitchen] };
+const MAP_ORDER = ['hall', 'forest', 'library', 'tower', 'studio', 'bath', 'kitchen', 'music'];
+const MAP_BG = { hall: ['hall', paintHall], forest: ['forestR', (g) => paintForest(g, true)], library: ['libAlive', paintLibrary], tower: ['towerAlive', paintTower], studio: ['stuAlive', (g) => { paintStudio(g); drawClothesline(g); }], bath: ['bathAlive', paintBath], kitchen: ['kitAlive', paintKitchen], music: ['musAlive', paintMusic] };
 function roomThumb(room, locked) {
   const [key, paint] = MAP_BG[room];
   const bg = bgOf(key, W, H, paint);
@@ -6884,7 +7745,7 @@ function roomStatus(room) {
   if (room === 'hall') return 'Your house!';
   if (room === 'forest') return 'Where the Sparkees live';
   if (room === 'library') { const p = roomProgress('library'); return save.lib.level >= 2 ? 'Level 2 ★★' : `${p.have} of ${p.total} presents`; }
-  if (room === 'tower' || room === 'studio' || room === 'bath' || room === 'kitchen') {
+  if (room === 'tower' || room === 'studio' || room === 'bath' || room === 'kitchen' || room === 'music') {
     const p = roomProgress(room);
     return p.have >= p.total ? 'Full! ★ More someday' : `${p.have} of ${p.total} presents`;
   }
@@ -6925,7 +7786,7 @@ async function travelTo(room) {
   goScene(room, { map: true });
 }
 
-// ===================== Grown-ups: move a game to another device =====================
+// ===================== Grown-ups: move a game to another device (opened from the grown-ups menu in main3.js) =====================
 // Save the game as a file on one device, send it over (AirDrop works), and load it on the other.
 function saveFileName() { return `secret-attic-${(save.name || 'game').toLowerCase()}-${todayKey()}.json`; }
 function downloadSave() {
@@ -6944,12 +7805,11 @@ function readSaveFile(file) {
 }
 function describeSave(s) {
   const n = (k) => (s.items && s.items[k] ? s.items[k].length : 0);
-  const presents = ['library', 'tower', 'studio', 'bath', 'kitchen'].reduce((t, k) => t + n(k), 0);
+  const presents = ['library', 'tower', 'studio', 'bath', 'kitchen', 'music'].reduce((t, k) => t + n(k), 0);
   const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   return `${s.name || 'A game'}: ${pl((s.books || []).length, 'book')}, ${pl((s.arts || []).length, 'picture')}, ${pl(presents, 'present')}`;
 }
-async function openGrownups() {
-  $('#title').hidden = true;
+async function openMoveGame() {
   const msg = h('p', { class: 'gmsg' });
   const input = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'hiddenfile' });
   const bSave = h('button', { class: 'big', type: 'button' }, 'Save this game to a file');
@@ -6964,6 +7824,7 @@ async function openGrownups() {
       h('li', {}, 'Send the file to the new device. AirDrop it, and choose "Save to Files."'),
       h('li', {}, 'On the new device, open the Secret Attic from its home-screen icon, tap Grown-ups, then ', h('b', {}, 'Load a game from a file'), '.')),
     h('div', { class: 'gbtns' }, bSave, bLoad), msg, input, close);
+  close.textContent = 'Back';
   bSave.addEventListener('click', () => { AU.sfx('tap'); downloadSave(); msg.textContent = 'Saved! Look for it in your Downloads.'; });
   bLoad.addEventListener('click', () => { AU.sfx('tap'); input.value = ''; input.click(); });
   input.addEventListener('change', async () => {
@@ -6988,7 +7849,373 @@ async function openGrownups() {
   });
   close.addEventListener('click', () => { AU.sfx('tap'); Modal.close(); });
   await Modal.show(node, 'dim');
+}
+
+// ===================== Practice timer, free choice, Epic Quests, grown-ups =====================
+
+// ---------------- Drum practice ----------------
+function practicedToday() { return !!save.practiceDays[todayKey()]; }
+// milliseconds left on today's timer; 0 when it has rung; null when no timer is running
+function practiceLeft() {
+  const p = save.practice;
+  if (!p || p.date !== todayKey()) return null;
+  const el = Date.now() - p.start;
+  if (el < 0 || el > 3 * 3600e3) return null;
+  return Math.max(0, PRACTICE_MIN * 60e3 - el);
+}
+function startPractice() { save.practice = { start: Date.now(), date: todayKey() }; save.lastStarted = 'music'; persist(); updateHud(true); }
+function stopPractice() { save.practice = null; persist(); updateHud(); }
+const mmss = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
+// the timer counts by the clock, so it keeps going while she is off playing (even if the iPad sleeps)
+setInterval(() => {
+  const p = save.practice;
+  if (!p || p.rang || practiceLeft() !== 0) return;
+  p.rang = true; persist();
+  AU.sfx('chime');
+  updateHud(true);
+  if (Modal.open && $('.card.practice')) Modal.close('again');
+}, 1000);
+// returns 'timer' (ten minutes done), 'started', 'said', 'lesson', 'free' or null
+async function openPracticeCard() {
+  for (;;) {
+    const r = await practiceCardOnce();
+    if (r === 'start') { startPractice(); return 'started'; }
+    if (r === 'stop') { stopPractice(); continue; }
+    if (r !== 'again') return r;
+  }
+}
+function practiceCardOnce() {
+  const done = practicedToday(), left = done ? null : practiceLeft();
+  const kids = [h('div', { class: 'qkicker' }, pixImg(ICONS.e_drum, 0.5), done ? 'Done for today ✓' : 'From the music stand'), h('h2', {}, PRACTICE.title)];
+  const btn = (cls, text, val, sfx = 'tap') => { const b = h('button', { class: cls, type: 'button' }, text); b.addEventListener('click', () => { AU.sfx(sfx); Modal.close(val); }); return b; };
+  const freeBtn = () => (daily().free.music ? null : btn('ghost2', '✎ I made other music on my own!', 'free'));
+  let iv = null;
+  if (done) {
+    const n = Object.keys(save.practiceDays).length;
+    kids.push(h('p', { class: 'qlead' }, 'You practiced today! The music stand is resting. New practice tomorrow.'),
+      h('p', { class: 'wipline' }, `${n} practice ${n === 1 ? 'day' : 'days'} so far. `, '★'.repeat(Math.min(n, 10))),
+      freeBtn(), btn('ghostbtn', 'Close', null));
+  } else if (left === null) {
+    const icons = [ICONS.e_drum, ICONS.e_timer, ICONS.e_note];
+    kids.push(h('p', { class: 'qlead' }, PRACTICE.lead),
+      h('ol', { class: 'qsteps' }, PRACTICE.steps.map((t, i) => h('li', {}, pixImg(icons[i], 1), h('span', {}, t)))),
+      btn('big pbig', 'Start the timer!', 'start', 'chime'),
+      h('div', { class: 'prow2' }, btn('ghost2', 'I already practiced today', 'said'), btn('ghost2', 'I had my drum lesson today', 'lesson')),
+      freeBtn(), btn('ghostbtn', 'Later', null));
+  } else if (left > 0) {
+    const clock = h('div', { class: 'pclock' }, mmss(left)), bar = h('i', {});
+    const tick = () => { const l = practiceLeft(); if (l === null) return; clock.textContent = mmss(l); bar.style.width = `${100 - (l / (PRACTICE_MIN * 60e3)) * 100}%`; };
+    tick(); iv = setInterval(tick, 500);
+    kids.push(clock, h('div', { class: 'pbar' }, bar),
+      h('p', { class: 'goline' }, 'Go play your drums! The timer keeps counting, even if you close the game.'),
+      btn('big', 'OK! Going to play!', null, 'chime'), btn('ghostbtn', 'Stop the timer', 'stop'));
+  } else {
+    kids.push(h('div', { class: 'pclock ring' }, 'Ding!'), h('p', { class: 'qlead' }, `${PRACTICE_MIN} minutes! Did you play the whole time?`),
+      btn('big pbig', 'I practiced!', 'timer', 'chime'), btn('ghostbtn', 'Not really. Start over.', 'stop'));
+  }
+  return Modal.show(card('progress practice', ...kids), 'dim').then((r) => { if (iv) clearInterval(iv); return r; });
+}
+
+// ---------------- Free choice: "I did something on my own" ----------------
+// One a day in each room. She has to type what she did, and it shows up on the grown-ups' page.
+let BOARD_QUIET = false;
+function boardQuiet() { const q = BOARD_QUIET; BOARD_QUIET = false; return q; }
+function openFreeCard(kind) {
+  const F = FREE[kind], host = SPEAKERS[HOST_OF[ROOM_OF[kind] || 'music']].name;
+  const ta = h('textarea', { class: 'tin', rows: '2', maxlength: '70', placeholder: F.hint, autocapitalize: 'sentences', autocomplete: 'off', spellcheck: 'false', 'aria-label': F.q });
+  const ok = h('button', { class: 'big', type: 'button', disabled: '' }, `Tell ${kind === 'read' ? 'Greg' : host}!`);
+  const no = h('button', { class: 'ghostbtn', type: 'button' }, 'Never mind');
+  const val = () => ta.value.replace(/\s+/g, ' ').trim();
+  ta.addEventListener('input', () => { if (val().replace(/[^A-Za-z0-9]/g, '').length >= 3) ok.removeAttribute('disabled'); else ok.setAttribute('disabled', ''); });
+  ok.addEventListener('click', () => { if (ok.hasAttribute('disabled')) return; AU.sfx('sparkle'); ta.blur(); Modal.close(val()); });
+  no.addEventListener('click', () => { AU.sfx('tap'); ta.blur(); Modal.close(null); });
+  const node = card('free ' + kind, h('div', { class: 'qkicker' }, pixImg(ICONS[F.icon] || ICONS.e_star, 0.5), 'My own idea'), h('h2', {}, F.title),
+    h('p', { class: 'qlead' }, F.q), ta, h('p', { class: 'qaside' }, '(Type it with the keyboard. One a day in each room.)'), h('div', { class: 'qbtns' }, ok, no));
+  return Modal.show(node, 'dim');
+}
+async function freeChoice(kind) {
+  const text = await openFreeCard(kind);
+  if (!text) return false;
+  daily().free[kind] = text;
+  logDone('free:' + kind, text);
+  save.counts.free = (save.counts.free || 0) + 1;
+  persist();
+  const host = scene.host || HOST_OF[scene.room] || 'greg', A = scene[host];
+  if (A) { A.expr = 'star'; A.jump(110); }
+  AU.sfx('cheer');
+  zoe.mode = 'cheer';
+  await say(host, `"${text}"`);
+  zoe.mode = 'front';
+  if (A) A.expr = 'happy';
+  for (const l of FREE[kind].after) await say(host, l);
+  scene.lastSize = null;
+  if (scene.reward) await scene.reward();
+  return true;
+}
+
+// ---------------- Epic Quests ----------------
+// A grown-up sets one up (title, how many chapters or days, and a real-world prize).
+// save.epic = { id, kind, title, prize, picon, total, n, days, startedAt, state: 'active' | 'won', seen, log: [] }
+function epicDaysLeft(e) { return e.days ? Math.ceil((e.startedAt + e.days * 86400e3 - Date.now()) / 86400e3) : null; }
+function epicStepUp(e) {
+  e.n = Math.min(e.total, e.n + 1); e.log.push(todayKey());
+  logDone('epic', `${e.title}: ${EPIC_KINDS[e.kind].word} ${e.n} of ${e.total}`);
+  persist();
+}
+// drum-practice Epic Quests fill in by themselves: one star per practice day
+function epicAuto(kind) {
+  const e = save.epic;
+  if (!e || e.state !== 'active' || e.kind !== kind || e.n >= e.total || e.log.includes(todayKey())) return false;
+  epicStepUp(e);
+  return true;
+}
+function epicStars(e) {
+  const row = h('div', { class: 'estars' + (e.total > 20 ? ' many' : '') });
+  for (let i = 0; i < e.total; i++) row.append(h('i', { class: i < e.n ? 'on' : '' }, '★'));
+  return row;
+}
+function prizeRow(e) { return h('div', { class: 'eprize' }, pixImg(ICONS[e.picon] || ICONS.e_trophy, 1.2), h('span', {}, h('small', {}, 'The prize'), h('b', {}, e.prize))); }
+async function openEpic() {
+  const e = save.epic;
+  if (!e) return openTrophyCard();
+  if (e.state === 'won') return openTicketCard();
+  for (;;) {
+    const r = await epicCardOnce(e);
+    if (r === 'step') { epicStepUp(e); AU.sfx('sparkle'); if (e.n >= e.total) return epicFinish(); continue; }
+    if (r === 'undo') { e.n = Math.max(0, e.n - 1); e.log.pop(); logDone('epic', `${e.title}: took one back (${e.n} of ${e.total})`); persist(); continue; }
+    if (r === 'finish') return epicFinish();
+    return;
+  }
+}
+function epicCardOnce(e) {
+  const K = EPIC_KINDS[e.kind], fresh = !e.seen, left = epicDaysLeft(e);
+  e.seen = true; persist(); updateHud();
+  const btn = (cls, text, val) => { const b = h('button', { class: cls, type: 'button' }, text); b.addEventListener('click', () => { AU.sfx('tap'); Modal.close(val); }); return b; };
+  const GREG = ['Greg is on the edge of his seat. Greg does not have a seat.', 'The Sparkees are counting on their fingers. They do not have fingers. They are trying anyway.', 'Every star makes the whole treehouse hum.', 'Greg made a chart. The chart is just a drawing of you, winning.'];
+  const time = left === null ? null : left > 1 ? `${left} days left` : left === 1 ? 'Last day!' : 'Time is up, but the Sparkees are still cheering. Finish when you can!';
+  const kids = [h('div', { class: 'qkicker' }, pixImg(ICONS.e_trophy, 0.5), fresh ? 'A new Epic Quest!' : 'Epic Quest'), h('h2', {}, e.title), prizeRow(e), epicStars(e),
+    h('p', { class: 'ecount' }, `${e.n} of ${e.total} ${K.word}${e.total === 1 ? '' : 's'}`, time ? h('span', {}, ' · ' + time) : null),
+    h('p', { class: 'qaside' }, e.kind === 'drum' ? '(Practice in the Music Room. Every practice day lights a star.)' : `(${GREG[e.n % GREG.length]})`)];
+  if (e.n >= e.total) kids.push(btn('big pbig', 'Tell Greg! I finished!', 'finish'));
+  else if (K.button) kids.push(btn('big pbig', K.button, 'step'));
+  const foot = h('div', { class: 'qbtns' });
+  if (K.button && e.n > 0 && e.n < e.total) foot.append(btn('ghost2', 'Oops, take one back', 'undo'));
+  foot.append(btn('ghostbtn', 'Close', null));
+  kids.push(foot);
+  if (fresh) AU.sfx('chime');
+  return Modal.show(card('epic', ...kids), 'dim');
+}
+async function epicFinish() {
+  const e = save.epic;
+  if (!e || e.state !== 'active') return;
+  await cut(async () => {
+    AU.sfx('cheer'); zoe.mode = 'cheer';
+    burst(zoe.x, zoe.y - 20, 30, { speed: 60, c: '#FFD84A', up: 30, life: 1.2, extra: { layer: 'front' } });
+    await say('greg', 'WAIT. Wait wait wait.');
+    await say('greg', `Did you finish the WHOLE Epic Quest? "${e.title}"? All of it?`);
+    if (e.kind === 'book') {
+      await say('greg', 'Greg needs to hear about the whole book. The beginning, the middle, AND the end. Say it out loud!');
+      await ask('greg', 'Take your time. Greg is listening with both ears and one mustache.', ['The End! I told you the whole thing.']);
+      e.feel = await openFeelingPicker(READ_FEELS, 'How did the book make you feel?');
+      await say('greg', 'A whole chapter book. Every single chapter. Do you know how big that is? It is BOOK-sized.');
+    } else if (e.kind === 'drum') {
+      await say('greg', `${e.total} days of practice! Bonk is playing a drum roll so long he might never stop.`);
+    } else {
+      await ask('greg', 'Tell Greg how you did it. Out loud!', ['I told you everything!']);
+    }
+    zoe.mode = 'front';
+    e.state = 'won'; e.wonAt = Date.now();
+    logDone('epic', `FINISHED: ${e.title}. Prize owed: ${e.prize}`);
+    persist(); updateHud(true);
+    AU.sfx('fwoomp'); FX.flashColor = '#FFE9A8'; tween(900, (k) => { FX.flash = 0.6 * (1 - k); });
+    await say('greg', 'An Epic Quest gets an EPIC prize. Not a pretend one. A real one. From the human world.');
+    await say('greg', 'Here is your golden ticket. Show it to a grown-up!');
+  });
+  return openTicketCard();
+}
+// the prize is waiting: show a grown-up, who presses and holds to mark it given
+function openTicketCard() {
+  const e = save.epic;
+  const fill = h('i', {}), hold = h('button', { class: 'holdbtn', type: 'button' }, fill, h('span', {}, 'Grown-ups: press and hold when the prize is given'));
+  const close = h('button', { class: 'ghostbtn', type: 'button' }, 'Close');
+  let t0 = 0, raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); t0 = 0; fill.style.width = '0%'; };
+  const step = () => { const k = (performance.now() - t0) / 1600; fill.style.width = `${Math.min(100, k * 100)}%`; if (k >= 1) { stop(); Modal.close('given'); } else raf = requestAnimationFrame(step); };
+  hold.addEventListener('pointerdown', (ev) => { ev.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) hold.addEventListener(ev, stop);
+  close.addEventListener('click', () => { AU.sfx('tap'); stop(); Modal.close(null); });
+  const node = card('epic ticket', h('div', { class: 'qkicker' }, pixImg(ICONS.e_ticket, 0.5), 'Golden ticket'), h('h2', {}, e.prize + '!'),
+    h('div', { class: 'tbig' }, pixImg(ICONS[e.picon] || ICONS.e_trophy, 2.4)),
+    h('p', { class: 'qlead' }, `You finished an Epic Quest: ${e.title}`), h('p', { class: 'goline' }, 'Show this ticket to a grown-up!'), hold, close);
+  return Modal.show(node, 'dim').then(async (r) => {
+    if (r !== 'given') return;
+    epicGiven();
+    AU.sfx('cheer');
+    await cut(async () => { await say('greg', 'A real prize, in the real world! Greg would like to hear all about it. Especially if there are leftovers.'); });
+  });
+}
+function epicGiven() {
+  const e = save.epic; if (!e) return;
+  save.epicDone.push({ title: e.title, prize: e.prize, picon: e.picon, total: e.total, startedAt: e.startedAt, wonAt: e.wonAt, givenAt: Date.now() });
+  logDone('epic', `Prize given: ${e.prize}`);
+  save.epic = null; persist(); updateHud();
+}
+function openTrophyCard() {
+  const list = h('ul', { class: 'elist' }, save.epicDone.slice().reverse().map((d) => h('li', {}, pixImg(ICONS[d.picon] || ICONS.e_trophy, 0.8), h('span', {}, h('b', {}, d.title), h('small', {}, d.prize)))));
+  const x = h('button', { class: 'ghostbtn', type: 'button' }, 'Close');
+  x.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
+  return Modal.show(card('epic', h('div', { class: 'qkicker' }, pixImg(ICONS.e_trophy, 0.5), 'Epic Quests'), h('h2', {}, `You have finished ${save.epicDone.length}!`), list,
+    h('p', { class: 'qaside' }, '(No Epic Quest right now. Epic Quests come from grown-ups. Go ask one!)'), x), 'dim');
+}
+
+// ---------------- News when the game opens ----------------
+// the Music Room opening, or a new Epic Quest from a grown-up. Returns true if it took over.
+async function maybeNews() {
+  if (save.stage !== 'done') return false;
+  if (!save.flags.musicNews) {
+    save.flags.musicNews = true; persist();
+    if (scene.room === 'music') return false;
+    AU.sfx('kick'); await sleep(280); AU.sfx('kick'); await sleep(140); AU.sfx('snare');
+    await narrate('BOOM. Boom-boom. CRACK.', 'What was that? It sounded like... drumming. Very bad drumming.', "A new room just showed up on Greg's Magic Map: the Music Room!");
+    const c = await ask('n', 'Go and see?', ['Yes! Go!', 'Later']);
+    if (c === 0) { await fadeOut(400); goScene('music', { arrive: true }); return true; }
+  }
+  if (save.epic && save.epic.state === 'active' && !save.epic.seen) {
+    await say('n', 'A golden scroll floats down from the ceiling. It has your name on it.');
+    await openEpic();
+  }
+  return false;
+}
+
+// ---------------- Grown-ups ----------------
+let GATE_OK = false;
+// a speed bump, not a lock: a times-table question before the Epic Quest page
+function openGate() {
+  if (GATE_OK) return Promise.resolve(true);
+  const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+  const inp = h('input', { class: 'tin num', type: 'text', inputmode: 'numeric', maxlength: '3', autocomplete: 'off', 'aria-label': 'Answer' });
+  const ok = h('button', { class: 'big', type: 'button' }, 'OK'), no = h('button', { class: 'ghostbtn', type: 'button' }, 'Back');
+  const msg = h('p', { class: 'gmsg' });
+  const go = () => { if (parseInt(inp.value, 10) === a * b) { GATE_OK = true; inp.blur(); Modal.close(true); } else { msg.textContent = 'Not quite. Try again.'; inp.value = ''; } };
+  ok.addEventListener('click', go); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  no.addEventListener('click', () => { inp.blur(); Modal.close(false); });
+  return Modal.show(card('grownups gate', h('div', { class: 'qkicker' }, 'For grown-ups'), h('h2', {}, `What is ${a} × ${b}?`), h('div', { class: 'gbtns' }, inp, ok, no), msg), 'dim');
+}
+const fmtDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); };
+const fmtStamp = (ms) => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+async function openGrownMenu() {
+  $('#title').hidden = true;
+  for (;;) {
+    const who = save.name && save.name !== 'Visitor' ? save.name : 'your kid';
+    const e = save.epic;
+    const btn = (text, sub, val) => { const b = h('button', { class: 'gitem', type: 'button' }, h('b', {}, text), h('span', {}, sub)); b.addEventListener('click', () => { AU.sfx('tap'); Modal.close(val); }); return b; };
+    const close = h('button', { class: 'ghostbtn', type: 'button' }, 'Done');
+    close.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
+    const epicSub = !e ? 'A big challenge with a real-world prize. None running.' : e.state === 'won' ? `FINISHED: ${e.title}. Prize owed: ${e.prize}` : `${e.title}: ${e.n} of ${e.total}`;
+    const r = await Modal.show(card('grownups',
+      h('div', { class: 'qkicker' }, 'For grown-ups'), h('h2', {}, 'The Secret Attic'),
+      btn('Epic Quest', epicSub, 'epic'),
+      btn(`What has ${who} been doing?`, 'Quests, drum practice, and things done on their own, day by day.', 'log'),
+      btn('Move the game', 'Save this game to a file, or load one from another device.', 'move'),
+      close), 'dim');
+    if (r === 'epic') { if (await openGate()) await openEpicAdmin(); }
+    else if (r === 'log') await openActivity();
+    else if (r === 'move') await openMoveGame();
+    else break;
+  }
   showTitle();
+}
+const KIND_LABEL = { read: 'Reading', art: 'Art', food: 'Kitchen', music: 'Drums', epic: 'Epic Quest', 'free:read': 'Own idea · reading', 'free:art': 'Own idea · art', 'free:food': 'Own idea · food', 'free:music': 'Own idea · music' };
+function openActivity() {
+  const days = {};
+  for (const l of save.log) (days[l.d] = days[l.d] || []).push(l);
+  for (const d of Object.keys(save.routines || {})) { const r = save.routines[d], t = []; if (r.am_brush || r.brush) t.push('brushed (morning)'); if (r.pm_brush) t.push('brushed (night)'); if (r.floss) t.push('flossed'); if (t.length) (days[d] = days[d] || []).push({ k: 'bath', t: t.join(', ') }); }
+  const keys = Object.keys(days).sort().reverse().slice(0, 21);
+  const list = h('div', { class: 'alist' });
+  if (!keys.length) list.append(h('p', { class: 'gnow' }, 'Nothing yet. This page fills in as quests get done from now on.'));
+  for (const d of keys) {
+    list.append(h('h3', {}, d === todayKey() ? 'Today' : fmtDay(d)));
+    list.append(h('ul', {}, days[d].map((l) => h('li', { class: l.k.startsWith('free') ? 'own' : '' }, h('b', {}, (KIND_LABEL[l.k] || (l.k === 'bath' ? 'Bathroom' : l.k)) + ': '), l.k.startsWith('free') ? `“${l.t}”` : l.t))));
+  }
+  const n = Object.keys(save.practiceDays).length;
+  const close = h('button', { class: 'ghostbtn', type: 'button' }, 'Back');
+  close.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
+  return Modal.show(card('grownups activity', h('div', { class: 'qkicker' }, 'For grown-ups'), h('h2', {}, 'Day by day'),
+    h('p', { class: 'gnow' }, `Drum practice: ${n} ${n === 1 ? 'day' : 'days'} in all. "Own idea" lines are things typed in as done without a quest; everything here is on the honor system.`), list, close), 'dim');
+}
+async function openEpicAdmin() {
+  for (;;) {
+    const e = save.epic;
+    const r = await (e ? epicStatusCard(e) : epicFormCard());
+    if (!r) return;
+  }
+}
+function epicStatusCard(e) {
+  const K = EPIC_KINDS[e.kind], left = epicDaysLeft(e);
+  const btn = (cls, text, fn) => { const b = h('button', { class: cls, type: 'button' }, text); b.addEventListener('click', () => { AU.sfx('tap'); fn(); }); return b; };
+  const msg = h('p', { class: 'gmsg' });
+  const kids = [h('div', { class: 'qkicker' }, 'For grown-ups · Epic Quest'), h('h2', {}, e.title),
+    h('p', { class: 'gnow' }, `Prize: ${e.prize}. Started ${fmtStamp(e.startedAt)}.${left === null ? '' : left >= 0 ? ` ${left} ${left === 1 ? 'day' : 'days'} left.` : ` Past its ${e.days}-day goal (the quest stays open).`}`),
+    epicStars(e)];
+  if (e.state === 'won') {
+    kids.push(h('p', { class: 'ecount' }, `Finished ${fmtStamp(e.wonAt)}! The prize is owed.`),
+      h('div', { class: 'gbtns' }, btn('big', 'The prize has been given', () => { epicGiven(); Modal.close('again'); })));
+  } else {
+    kids.push(h('p', { class: 'ecount' }, `${e.n} of ${e.total} ${K.word}s${e.log.length ? `. Last one: ${fmtDay(e.log[e.log.length - 1])}` : ''}`),
+      h('div', { class: 'gbtns' },
+        btn('ghost2', `− 1 ${K.word}`, () => { e.n = Math.max(0, e.n - 1); e.log.pop(); persist(); Modal.close('again'); }),
+        btn('ghost2', `+ 1 ${K.word}`, () => { if (e.n < e.total) { e.n++; e.log.push(todayKey()); persist(); } Modal.close('again'); }),
+        btn('ghost2', 'Cancel this quest', () => {
+          msg.innerHTML = '';
+          msg.append(h('span', {}, 'Cancel it? Progress is erased.'), btn('big', 'Yes, cancel it', () => { logDone('epic', `Cancelled by a grown-up: ${e.title}`); save.epic = null; persist(); Modal.close('again'); }), btn('ghostbtn', 'Keep it', () => { msg.textContent = ''; }));
+        })));
+  }
+  if (save.epicDone.length) kids.push(h('p', { class: 'gnow' }, `Finished before: ${save.epicDone.map((d) => `${d.title} (${d.prize})`).join('; ')}`));
+  kids.push(msg, btn('ghostbtn', 'Back', () => Modal.close(null)));
+  return Modal.show(card('grownups', ...kids), 'dim');
+}
+function epicFormCard() {
+  const st = { kind: 'book', prize: 'pizza', days: 0 };
+  const title = h('input', { class: 'tin', type: 'text', maxlength: '48', autocomplete: 'off', 'aria-label': 'The quest' });
+  const total = h('input', { class: 'tin num', type: 'text', inputmode: 'numeric', maxlength: '2', autocomplete: 'off', 'aria-label': 'How many' });
+  const prize = h('input', { class: 'tin', type: 'text', maxlength: '28', autocomplete: 'off', 'aria-label': 'The prize' });
+  const totalLab = h('span', {});
+  const seg = (key, opts, after) => {
+    const row = h('div', { class: 'seg' });
+    for (const [val, label] of opts) {
+      const b = h('button', { type: 'button', class: st[key] === val ? 'on' : '' }, label);
+      b.addEventListener('click', () => { AU.sfx('tap'); st[key] = val; [...row.children].forEach((c) => c.classList.toggle('on', c === b)); if (after) after(val); });
+      row.append(b);
+    }
+    return row;
+  };
+  const PH = { book: 'Read all of Ivy and Bean', drum: 'Practice drums 7 days', custom: 'Write and draw a 10-page story' };
+  const LAB = { book: 'Chapters in the book', drum: 'Practice days', custom: 'Steps' };
+  const setKind = (k) => { title.placeholder = PH[k]; totalLab.textContent = LAB[k]; total.value = String(EPIC_KINDS[k].def); };
+  const setPrize = (k) => { const p = EPIC_PRIZES.find((x) => x[0] === k); prize.value = k === 'other' ? '' : p[1]; if (k === 'other') prize.focus(); };
+  setKind('book'); setPrize('pizza');
+  const msg = h('p', { class: 'gmsg' });
+  const go = h('button', { class: 'big', type: 'button' }, 'Start this Epic Quest'), back = h('button', { class: 'ghostbtn', type: 'button' }, 'Back');
+  go.addEventListener('click', () => {
+    const t = title.value.trim() || title.placeholder, n = parseInt(total.value, 10), p = prize.value.trim();
+    if (!(n >= 1 && n <= 60)) { msg.textContent = 'How many? Pick a number from 1 to 60.'; return; }
+    if (!p) { msg.textContent = 'What is the prize?'; return; }
+    const pk = EPIC_PRIZES.find((x) => x[0] === st.prize);
+    save.epic = { id: Date.now(), kind: st.kind, title: t, prize: p, picon: pk[2], total: n, n: 0, days: st.days, startedAt: Date.now(), state: 'active', seen: false, log: [] };
+    logDone('epic', `Started by a grown-up: ${t} (${n} ${EPIC_KINDS[st.kind].word}s, prize: ${p})`);
+    persist(); AU.sfx('chime'); title.blur(); Modal.close('again');
+  });
+  back.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
+  const row = (label, ...kids) => h('label', { class: 'frow2' }, typeof label === 'string' ? h('span', {}, label) : label, ...kids);
+  const past = save.epicDone.length ? h('p', { class: 'gnow' }, `Finished before: ${save.epicDone.map((d) => `${d.title} (${d.prize})`).join('; ')}`) : null;
+  return Modal.show(card('grownups eform',
+    h('div', { class: 'qkicker' }, 'For grown-ups · New Epic Quest'),
+    h('p', { class: 'gnow' }, 'One big challenge at a time, with a real prize you hand over at the end. It shows up as a golden scroll the next time the game opens.'),
+    seg('kind', Object.keys(EPIC_KINDS).map((k) => [k, EPIC_KINDS[k].name]), setKind),
+    row('The quest', title), row(totalLab, total, h('em', {}, 'Each one is a star to light. Drum days light up by themselves after practice.')),
+    h('div', { class: 'frow2' }, h('span', {}, 'The prize'), seg('prize', EPIC_PRIZES.map((p) => [p[0], p[1]]), setPrize)), row('Prize name', prize),
+    h('div', { class: 'frow2' }, h('span', {}, 'Finish within'), seg('days', [[0, 'No deadline'], [7, '1 week'], [14, '2 weeks'], [30, '1 month']])),
+    past, msg, h('div', { class: 'gbtns' }, go, back)), 'dim');
 }
 
 </script>

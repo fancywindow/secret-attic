@@ -120,7 +120,7 @@ SCENES.studio = {
     if (!save.flags.dotMet) return;
     if (this.presents || save.pending) { await say('dot', 'Open your present first!'); return; }
     const pick = await openQuestBoard('art');
-    if (!pick) { if (dayDone('art')) await say('dot', 'All three art quests done today! My easel needs a rest. Three new ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('art')) await say('dot', 'All three art quests done today! My easel needs a rest. Three new ones tomorrow.'); return; }
     if (pick === save.active.art) {
       const r = await openInProgress('art', artQuest(pick));
       if (r === 'done') await this.tellArt(true);
