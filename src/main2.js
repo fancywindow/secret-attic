@@ -90,9 +90,11 @@ let RESUME_CHECK = false;
 async function maybeResumeQuest() {
   if (!RESUME_CHECK) return;
   RESUME_CHECK = false;
+  if (await maybeNews()) return;
   const list = activeQuests();
   if (!list.length || save.stage !== 'done') return;
-  const here = list.find((x) => roomOf(x.kind) === scene.room) || list.find((x) => x.kind === save.lastStarted) || list[0];
+  const here = list.find((x) => (x.kind === 'music' ? 'music' : roomOf(x.kind)) === scene.room) || list.find((x) => x.kind === save.lastStarted) || list[0];
+  if (here.kind === 'music') { if (scene.room === 'music') { await zoe.walkTo(208, 184); zoe.face(1); await scene.stand(); } else if (practiceLeft() === 0) await say('n', 'Ding! Your drum practice timer is done. Tap the scroll to tell Bonk!'); return; }
   const r = await openInProgress(here.kind, here.q);
   if (r === 'working') return goWorking();
   if (r === 'done') {
@@ -102,8 +104,8 @@ async function maybeResumeQuest() {
 }
 
 // ---------------- The map ----------------
-const MAP_ORDER = ['hall', 'forest', 'library', 'tower', 'studio', 'bath', 'kitchen'];
-const MAP_BG = { hall: ['hall', paintHall], forest: ['forestR', (g) => paintForest(g, true)], library: ['libAlive', paintLibrary], tower: ['towerAlive', paintTower], studio: ['stuAlive', (g) => { paintStudio(g); drawClothesline(g); }], bath: ['bathAlive', paintBath], kitchen: ['kitAlive', paintKitchen] };
+const MAP_ORDER = ['hall', 'forest', 'library', 'tower', 'studio', 'bath', 'kitchen', 'music'];
+const MAP_BG = { hall: ['hall', paintHall], forest: ['forestR', (g) => paintForest(g, true)], library: ['libAlive', paintLibrary], tower: ['towerAlive', paintTower], studio: ['stuAlive', (g) => { paintStudio(g); drawClothesline(g); }], bath: ['bathAlive', paintBath], kitchen: ['kitAlive', paintKitchen], music: ['musAlive', paintMusic] };
 function roomThumb(room, locked) {
   const [key, paint] = MAP_BG[room];
   const bg = bgOf(key, W, H, paint);
@@ -117,7 +119,7 @@ function roomStatus(room) {
   if (room === 'hall') return 'Your house!';
   if (room === 'forest') return 'Where the Sparkees live';
   if (room === 'library') { const p = roomProgress('library'); return save.lib.level >= 2 ? 'Level 2 ★★' : `${p.have} of ${p.total} presents`; }
-  if (room === 'tower' || room === 'studio' || room === 'bath' || room === 'kitchen') {
+  if (room === 'tower' || room === 'studio' || room === 'bath' || room === 'kitchen' || room === 'music') {
     const p = roomProgress(room);
     return p.have >= p.total ? 'Full! ★ More someday' : `${p.have} of ${p.total} presents`;
   }
@@ -158,7 +160,7 @@ async function travelTo(room) {
   goScene(room, { map: true });
 }
 
-// ===================== Grown-ups: move a game to another device =====================
+// ===================== Grown-ups: move a game to another device (opened from the grown-ups menu in main3.js) =====================
 // Save the game as a file on one device, send it over (AirDrop works), and load it on the other.
 function saveFileName() { return `secret-attic-${(save.name || 'game').toLowerCase()}-${todayKey()}.json`; }
 function downloadSave() {
@@ -177,12 +179,11 @@ function readSaveFile(file) {
 }
 function describeSave(s) {
   const n = (k) => (s.items && s.items[k] ? s.items[k].length : 0);
-  const presents = ['library', 'tower', 'studio', 'bath', 'kitchen'].reduce((t, k) => t + n(k), 0);
+  const presents = ['library', 'tower', 'studio', 'bath', 'kitchen', 'music'].reduce((t, k) => t + n(k), 0);
   const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   return `${s.name || 'A game'}: ${pl((s.books || []).length, 'book')}, ${pl((s.arts || []).length, 'picture')}, ${pl(presents, 'present')}`;
 }
-async function openGrownups() {
-  $('#title').hidden = true;
+async function openMoveGame() {
   const msg = h('p', { class: 'gmsg' });
   const input = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'hiddenfile' });
   const bSave = h('button', { class: 'big', type: 'button' }, 'Save this game to a file');
@@ -197,6 +198,7 @@ async function openGrownups() {
       h('li', {}, 'Send the file to the new device. AirDrop it, and choose "Save to Files."'),
       h('li', {}, 'On the new device, open the Secret Attic from its home-screen icon, tap Grown-ups, then ', h('b', {}, 'Load a game from a file'), '.')),
     h('div', { class: 'gbtns' }, bSave, bLoad), msg, input, close);
+  close.textContent = 'Back';
   bSave.addEventListener('click', () => { AU.sfx('tap'); downloadSave(); msg.textContent = 'Saved! Look for it in your Downloads.'; });
   bLoad.addEventListener('click', () => { AU.sfx('tap'); input.value = ''; input.click(); });
   input.addEventListener('change', async () => {
@@ -221,5 +223,4 @@ async function openGrownups() {
   });
   close.addEventListener('click', () => { AU.sfx('tap'); Modal.close(); });
   await Modal.show(node, 'dim');
-  showTitle();
 }

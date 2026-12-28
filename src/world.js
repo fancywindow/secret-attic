@@ -210,6 +210,16 @@ function drawAccessory(g, k, hx, hy, R, t, sp) {
       }
       break;
     }
+    case 'shades':
+      D.r(g, hx - R + 1, hy - 2, 2 * R - 1, 1, ink); D.r(g, hx - 4, hy - 2, 4, 3, ink); D.r(g, hx + 1, hy - 2, 4, 3, ink); D.p(g, hx - 3, hy - 2, '#7E93A3'); D.p(g, hx + 2, hy - 2, '#7E93A3'); break;
+    case 'sticks': {
+      // Bonk's drumsticks: they tap when he talks, plays or is on the move
+      const busy = sp && (sp.drumming || sp.moving || (Dlg.talker === sp && Dlg.typing));
+      const a = busy ? Math.round(Math.sin(t * 18) * 2) : 0, b = busy ? Math.round(Math.cos(t * 18) * 2) : 0;
+      D.line(g, hx - R - 1, hy + 2, hx - R - 5, hy - 4 + a, '#E8C8A0'); D.p(g, hx - R - 5, hy - 5 + a, '#FFF1C8');
+      D.line(g, hx + R + 1, hy + 2, hx + R + 5, hy - 4 + b, '#E8C8A0'); D.p(g, hx + R + 5, hy - 5 + b, '#FFF1C8');
+      break;
+    }
     case 'foam': for (const [dx, dy] of [[-2, 3], [0, 4], [2, 3], [-1, 5], [1, 5], [3, 4]]) D.p(g, hx + dx, hy + dy, '#FFFFFF'); break;
     case 'brush': { const s = Math.round(Math.sin(t * 22) * 1.5); D.line(g, hx + R + 1, hy + 3 + s, hx + 2, hy + 3 + s, '#5ACDE0'); D.r(g, hx + 1, hy + 2 + s, 2, 2, '#FFFFFF'); break; }
     case 'floss': { const s = Math.round(Math.sin(t * 10) * 2); D.line(g, hx - R - 2, hy + s, hx + R + 2, hy - s, '#FFFFFF'); break; }
@@ -400,7 +410,7 @@ function drawParticles(g, layer) {
 const SPEAKERS = {
   n: { name: '', v: 'n' }, greg: { name: 'Greg', v: 'greg' }, sp: { name: 'A Sparkee', v: 'sp' },
   sp2: { name: 'Another Sparkee', v: 'sp' }, sp3: { name: 'A small Sparkee', v: 'sp' }, all: { name: 'The Sparkees', v: 'all' },
-  dot: { name: 'Dot', v: 'sp' }, bubbles: { name: 'Bubbles', v: 'sp' }, noodle: { name: 'Chef Noodle', v: 'sp' }, pip: { name: 'Pip', v: 'sp' },
+  dot: { name: 'Dot', v: 'sp' }, bubbles: { name: 'Bubbles', v: 'sp' }, noodle: { name: 'Chef Noodle', v: 'sp' }, pip: { name: 'Pip', v: 'sp' }, bonk: { name: 'Bonk', v: 'sp' },
 };
 const Dlg = {
   active: false, typing: false, talker: null, res: null, full: '', shown: 0, acc: 0, opts: null, hold: 0, lineId: 0, readyAt: 0,
@@ -415,7 +425,7 @@ const Dlg = {
     this.nm.textContent = sp.name; this.nm.hidden = !sp.name;
     this.op.innerHTML = ''; this.op.hidden = true; this.next.hidden = true; this.lineId++;
     this.el.hidden = false; this.active = true;
-    this.talker = o.actor || (['greg', 'dot', 'bubbles', 'noodle', 'pip'].includes(who) && scene ? scene[who] : null) || null;
+    this.talker = o.actor || (['greg', 'dot', 'bubbles', 'noodle', 'pip', 'bonk'].includes(who) && scene ? scene[who] : null) || null;
     this.render();
     Voice.say(text, sp.v);
   },

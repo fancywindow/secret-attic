@@ -505,3 +505,287 @@ const ITEMS = {
   toaster: { room: 'kitchen', lines: ['A toaster!', 'Chef Noodle\'s one recipe is toast. Now he can make it perfectly.'] },
 };
 const ROOM_POOL = (room) => Object.keys(ITEMS).filter((k) => ITEMS[k].room === room && !ITEMS[k].special);
+
+// ---------------- More quests, so every day's three are different ----------------
+READ_QUESTS.push(
+  {
+    id: 'two', title: 'The Two-Chapter Dash',
+    lead: 'Read two chapters of a chapter book. In a row! No stopping in the middle. (Stopping for snacks is allowed.)',
+    steps: ['Pick a chapter book.', 'Read two whole chapters.', 'Tell the Sparkees what happened.'],
+    ask: 'Did you read two whole chapters?',
+    sendoff: 'Go dash through two chapters!',
+    cover: { color: '#B4502A', emblem: 'book' },
+    tell: [
+      { type: 'pick', key: 'end', q: 'How did the second chapter end?', options: [['cliff', 'A cliffhanger!', 'e_eyes'], ['happy', 'Happy', 'e_smile'], ['funny', 'Funny', 'e_laugh'], ['sleepy', 'Calm', 'e_moon'], ['weird', 'Weird', 'e_mystery']],
+        react: {
+          cliff: ['A cliffhanger!', 'Greg cannot stand it. Greg needs to know. Please read more soon.'],
+          happy: ['A happy ending! For now.', 'Chapters are sneaky. The next one could have a goose in it.'],
+          funny: ['A funny ending!', 'Greg laughed and he has not even read it.'],
+          sleepy: ['A calm ending.', 'Like a chapter putting on its pajamas.'],
+          weird: ['A weird ending!', 'Weird is the best. Greg is weird. Greg checked.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us what happened in both chapters!' },
+    ],
+  },
+  {
+    id: 'sky', title: 'Read Under the Sky',
+    lead: 'Take a book outside. Or sit by a window where you can see the sky. Then read!',
+    steps: ['Grab a book.', 'Find some sky.', 'Read under it!'],
+    ask: 'Did you read under the sky?',
+    sendoff: 'Go find some sky!',
+    cover: { color: '#3E5AA8', emblem: 'sun' },
+    tell: [
+      { type: 'pick', key: 'sky', q: 'What was the sky doing?', options: [['sunny', 'Sunny', 'e_sun'], ['cloudy', 'Cloudy', 'e_cloud'], ['dark', 'Dark', 'e_moon'], ['rain', 'Rainy', 'e_splash'], ['snow', 'Snowy', 'e_star']],
+        react: {
+          sunny: ['Sunny!', 'The sun was reading over your shoulder. The sun is very nosy.'],
+          cloudy: ['Cloudy!', 'One of those clouds was probably shaped like Greg.'],
+          dark: ['Dark! A night reader!', 'The stars love a bedtime story.'],
+          rain: ['Rainy!', 'Reading by a rainy window is the coziest thing there is. It is science.'],
+          snow: ['Snowy!', 'Every snowflake is different. Just like every Greg. There is only one Greg.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us your favorite part!' },
+    ],
+  },
+  {
+    id: 'voices', title: 'Silly Voices',
+    lead: 'Read a page out loud. Give every character a different silly voice. Squeaky! Rumbly! Robot!',
+    steps: ['Pick a book with talking in it.', 'Invent a voice for each character.', 'Read a page out loud!'],
+    ask: 'Did you read with silly voices?',
+    sendoff: 'Go warm up your silly voices!',
+    cover: { color: '#9A6AB0', emblem: 'laugh' },
+    tell: [
+      { type: 'pick', key: 'voice', q: 'What was your best voice?', options: [['squeak', 'Squeaky', 'a_other'], ['rumble', 'Rumbly', 'a_bear'], ['robot', 'Robot', 'e_robot'], ['fancy', 'Fancy', 'e_star'], ['whisper', 'Whispery', 'e_cloud'], ['grump', 'Grumpy', 'e_no']],
+        react: {
+          squeak: ['Squeaky!', 'That is how Sparkees sound to bears.'],
+          rumble: ['Rumbly!', 'Greg felt that one in his feet.'],
+          robot: ['Robot! Beep boop.', 'Greg tried a robot voice once. He got stuck that way until lunch.'],
+          fancy: ['Fancy!', 'Oh la la. Greg is putting on a tiny bow tie.'],
+          whisper: ['Whispery!', 'Pip would be so proud.'],
+          grump: ['Grumpy!', 'Every story needs one grump. In our story it is the bookshelf.'],
+        } },
+      { type: 'feel' },
+    ],
+  },
+  {
+    id: 'world', title: 'Read the World',
+    lead: 'Words are hiding all over your house. Read something that is NOT a book! A cereal box. A sign. A recipe. A map.',
+    steps: ['Hunt for words that are not in a book.', 'Read them all.', 'Tell the Sparkees what you found.'],
+    ask: 'Did you read something that is not a book?',
+    sendoff: 'Go hunt for hiding words!',
+    cover: { color: '#5D6A3E', emblem: 'eyes' },
+    tell: [
+      { type: 'pick', key: 'what', q: 'What did you read?', options: [['box', 'A food box', 'e_apple'], ['sign', 'A sign', 'e_star'], ['recipe', 'A recipe', 'e_spoon'], ['map', 'A map', 'e_map'], ['mail', 'A letter', 'e_heart'], ['other', 'Something else', 'e_mystery']],
+        react: {
+          box: ['A food box!', 'Cereal boxes are just very short books about cereal.'],
+          sign: ['A sign!', 'Signs are bossy. STOP. EXIT. Greg once saw one that said WET PAINT. It was right.'],
+          recipe: ['A recipe!', 'A recipe is a story where the ending is food. The best ending.'],
+          map: ['A map!', 'Greg has a map too. You may have seen it. It is magic.'],
+          mail: ['A letter!', 'Somebody wrote those words just for one person. Fancy.'],
+          other: ['A mystery thing!', 'Words really are everywhere. Greg found one on his foot.'],
+        } },
+      { type: 'feel' },
+    ],
+  },
+  {
+    id: 'fact', title: 'The Fact Finder',
+    lead: 'Read a book about REAL things. Animals, space, bugs, trucks, volcanoes. Bring back one amazing fact.',
+    steps: ['Find a book about real things.', 'Read it.', 'Catch one amazing fact!'],
+    ask: 'Did you find an amazing fact?',
+    sendoff: 'Go catch a fact!',
+    cover: { color: '#2E3D4A', emblem: 'bulb' },
+    tell: [
+      { type: 'outloud', say: 'Tell us your amazing fact. Out loud!' },
+      { type: 'pick', key: 'about', q: 'What was the book about?', options: [['animal', 'Animals', 'a_fox'], ['space', 'Space', 'e_moon'], ['body', 'Bodies', 'e_heart'], ['machine', 'Machines', 'e_robot'], ['earth', 'The Earth', 'e_tree'], ['other', 'Something else', 'e_mystery']],
+        react: {
+          animal: ['Animals!', 'Greg is technically an animal. Nobody has written a book about him. Yet.'],
+          space: ['Space!', 'Space is very big. Greg is very small. It evens out.'],
+          body: ['Bodies!', 'You have a skeleton inside you RIGHT NOW. Do not panic.'],
+          machine: ['Machines!', 'Greg invented a machine once. It was a stick. It worked great.'],
+          earth: ['The Earth!', 'Greg lives on the Earth. He gives it four stars.'],
+          other: ['Something else!', 'The world is full of real things. Too many to count. Greg got to eleven.'],
+        } },
+    ],
+  },
+  {
+    id: 'twenty', title: 'The Long Sit',
+    lead: 'Read for twenty whole minutes. Any book you want. Get comfy first. Really comfy.',
+    steps: ['Get very, very comfy.', 'Read for twenty minutes.', 'Tell the Sparkees how far you got.'],
+    ask: 'Did you read for twenty minutes?',
+    sendoff: 'Go get comfy!',
+    cover: { color: '#612C48', emblem: 'pillow' },
+    tell: [
+      { type: 'pick', key: 'far', q: 'How far did you get?', options: [['bit', 'A few pages', 'e_book'], ['chapter', 'A whole chapter', 'e_star'], ['lots', 'Lots of chapters', 'e_laugh'], ['all', 'The whole book!', 'e_heart']],
+        react: {
+          bit: ['A few pages!', 'Slow reading is good reading. You taste every word.'],
+          chapter: ['A whole chapter!', 'Chapter by chapter. That is how every big book gets read.'],
+          lots: ['LOTS of chapters!', 'Your eyes must be so strong. Do they have muscles? Greg will find out.'],
+          all: ['The WHOLE BOOK?!', 'Greg needs to lie down. In a good way.'],
+        } },
+      { type: 'feel' },
+      { type: 'outloud', sometimes: true, say: 'Tell us what happened!' },
+    ],
+  },
+);
+FOOD_QUESTS.push(
+  {
+    id: 'sniff', title: 'The Sniff Test',
+    lead: 'Smell three different foods before you eat them. Noses are just tongues that work from far away.',
+    steps: ['Pick three foods.', 'Give each one a big sniff.', 'Tell Chef Noodle the best smell.'],
+    icons: ['e_eyes', 'e_smile', 'e_star'],
+    ask: 'Did you sniff three foods?',
+    tell: [{ type: 'pick', key: 'smell', q: 'What smelled the best?', options: [['sweet', 'Something sweet', 'e_candy'], ['fruit', 'A fruit', 'e_apple'], ['warm', 'Something warm', 'e_pot'], ['fresh', 'Something fresh', 'e_cucumber'], ['spicy', 'Something spicy', 'e_pepper'], ['odd', 'Something odd', 'e_mystery']],
+      react: { sweet: ['Something sweet!', 'Your nose has excellent taste. Which is confusing.'], fruit: ['A fruit!', 'Fruit smells like a tiny vacation.'], warm: ['Something warm!', 'Warm smells are a hug for your nose.'], fresh: ['Something fresh!', 'Crisp! Chef Noodle sniffed a cucumber once and felt very calm.'], spicy: ['Something spicy!', 'Did you sneeze? Chef Noodle always sneezes. Achoo-dle.'], odd: ['Something odd!', 'The odd ones are the most interesting. Chef Noodle smelled a sock by mistake. Do not smell socks.'] } },
+      { type: 'verdict' }],
+    cover: { emblem: 'eyes' },
+  },
+  {
+    id: 'dip', title: 'Dip It!',
+    lead: 'Dip a vegetable or a fruit into something. Hummus, yogurt, ranch, peanut butter. Dunk and crunch!',
+    steps: ['Pick something to dip.', 'Pick a dip.', 'Dunk it and take a bite!'],
+    icons: ['e_carrot', 'e_cup', 'e_smile'],
+    ask: 'Did you dip and bite?',
+    tell: [{ type: 'pick', key: 'dip', q: 'What did you dip?', options: [['carrot', 'Carrot', 'e_carrot'], ['cucumber', 'Cucumber', 'e_cucumber'], ['pepper', 'Pepper', 'e_pepper'], ['apple', 'Apple', 'e_apple'], ['broccoli', 'Broccoli', 'e_broccoli'], ['other', 'Something else', 'e_mystery']],
+      react: { carrot: ['A carrot!', 'The carrot went for a swim. Carrots love that.'], cucumber: ['A cucumber!', 'Cool as a cucumber. In a pool. Of dip.'], pepper: ['A pepper!', 'A pepper is basically a spoon you can eat.'], apple: ['An apple!', 'Apple slices are the fanciest dippers.'], broccoli: ['Broccoli!', 'You dunked a tiny tree. Chef Noodle salutes you.'], other: ['A mystery dipper!', 'Chef Noodle dipped a cracker in soup once. He still talks about it.'] } },
+      { type: 'taste' }, { type: 'verdict' }],
+    cover: { emblem: 'cup' },
+  },
+  {
+    id: 'newway', title: 'Same Food, New Way',
+    lead: 'Try a food you already know, but made a new way. Raw carrot or cooked carrot? Apple slices or applesauce?',
+    steps: ['Pick a food you know.', 'Try it a brand-new way.', 'Tell Chef Noodle which way wins.'],
+    icons: ['e_bulb', 'e_spoon', 'e_smile'],
+    ask: 'Did you try a food a new way?',
+    tell: [{ type: 'pick', key: 'win', q: 'Which way wins?', options: [['new', 'The new way!', 'e_star'], ['old', 'The old way', 'e_heart'], ['both', 'Both!', 'e_laugh'], ['none', 'Hmm. Neither.', 'e_maybe']],
+      react: { new: ['The new way wins!', 'Chef Noodle is ringing a tiny bell. Ding!'], old: ['The old way wins!', 'A classic. Like toast. Toast never changes.'], both: ['Both!', 'Now you have two foods for the price of one food.'], none: ['Neither! That is allowed.', 'You tried. Trying is the brave part. Chef Noodle says so twice a day.'] } },
+      { type: 'taste' }],
+    cover: { emblem: 'bulb' },
+  },
+  {
+    id: 'clear', title: 'Kitchen Helper',
+    lead: 'After a meal, carry your plate and cup to the sink. Then carry one more thing for somebody else!',
+    steps: ['Finish your meal.', 'Carry your plate and cup.', 'Carry one more thing to help.'],
+    icons: ['e_table', 'e_cup', 'e_heart'],
+    ask: 'Did you help clear the table?',
+    tell: [{ type: 'pick', key: 'extra', q: 'What was your extra thing?', options: [['plate', 'A plate', 'e_table'], ['cup', 'A cup', 'e_cup'], ['fork', 'Forks and spoons', 'e_spoon'], ['food', 'Leftover food', 'e_pot'], ['wipe', 'I wiped the table', 'e_splash']],
+      react: { plate: ['A plate!', 'Careful hands. Chef Noodle carries plates on his hat. Do not do that.'], cup: ['A cup!', 'Every cup counts. Chef Noodle counted. It was one.'], fork: ['Forks and spoons!', 'The spoons say thank you. Spoons are very polite.'], food: ['Leftovers!', 'Leftovers are just tomorrow\'s food, waiting.'], wipe: ['You wiped the table!', 'So shiny. Chef Noodle can see his hat in it.'] } }],
+    cover: { emblem: 'table' },
+  },
+  {
+    id: 'water', title: 'The Water Wizard',
+    lead: 'Drink a whole glass of water with a meal. Glug, glug. Your insides will do a happy dance.',
+    steps: ['Pour a glass of water.', 'Drink it with your meal.', 'All of it!'],
+    icons: ['e_cup', 'e_splash', 'e_smile'],
+    ask: 'Did you drink a whole glass of water?',
+    tell: [{ type: 'pick', key: 'fancy', q: 'How did you drink it?', options: [['sips', 'Tiny sips', 'e_smile'], ['gulps', 'Big gulps', 'e_laugh'], ['straw', 'With a straw', 'e_star'], ['ice', 'With ice', 'e_cloud']],
+      react: { sips: ['Tiny sips!', 'Very fancy. Like a queen. Or a hummingbird.'], gulps: ['Big gulps!', 'Glug glug glug. That is the sound of a happy tummy.'], straw: ['A straw!', 'Straws make everything taste like a party.'], ice: ['With ice! Clink clink.', 'Chef Noodle put ice in his hat once. Cold idea.'] } }],
+    cover: { emblem: 'splash' },
+  },
+);
+ART_QUESTS.push(
+  {
+    id: 'comic', size: 'doodle', title: 'Three-Box Comic',
+    icon: 'e_book',
+    icons: ['e_pencil', 'e_bulb', 'e_laugh'],
+    lead: 'Draw three boxes in a row. Tell a tiny story in them. First this! Then that! Then SURPRISE!',
+    steps: ['Draw three boxes.', 'Draw the beginning and the middle.', 'Draw a surprise ending!'],
+    aside: '(Dot\'s comic was about a dot. In the end, it was still a dot. Surprise.)',
+    ask: 'Did you draw a three-box comic?',
+    tell: ['photo', 'feel'],
+  },
+  {
+    id: 'monster', size: 'doodle', title: 'The Friendly Monster',
+    icon: 'a_dragon',
+    icons: ['e_pencil', 'e_eyes', 'e_smile'],
+    lead: 'Draw a monster with exactly five eyes. But a FRIENDLY one. What does it like to eat? Probably pancakes.',
+    steps: ['Draw a big monster shape.', 'Add exactly five eyes.', 'Make it look friendly!'],
+    aside: '(Count the eyes twice. Monsters are picky about that.)',
+    ask: 'Did you draw a friendly monster?',
+    tell: ['photo', 'name', 'feel'],
+  },
+  {
+    id: 'window', size: 'doodle', title: 'Out the Window',
+    icon: 'e_eyes',
+    icons: ['e_eyes', 'e_pencil', 'e_tree'],
+    lead: 'Look out a window. Draw what you really see. Then add ONE thing that is not really there.',
+    steps: ['Pick a window.', 'Draw what you see.', 'Sneak in one made-up thing!'],
+    aside: '(Dot added a whale to her window. Nobody noticed for a week.)',
+    ask: 'Did you draw out the window?',
+    tell: ['photo', 'feel'],
+  },
+  {
+    id: 'band', size: 'doodle', title: 'The Sparkee Band',
+    icon: 'e_note',
+    icons: ['e_pencil', 'e_note', 'e_star'],
+    lead: 'Draw the Sparkees playing in a band! Who plays the drums? Who plays the tuba? Who just dances?',
+    steps: ['Draw some Sparkees.', 'Give each one an instrument.', 'Give the band a name!'],
+    aside: '(Greg plays the triangle. He is very serious about it.)',
+    ask: 'Did you draw the Sparkee band?',
+    tell: ['photo', 'name', 'feel'],
+  },
+  {
+    id: 'onecolor', size: 'doodle', title: 'One Color Only',
+    icon: 'e_splash',
+    icons: ['e_splash', 'e_pencil', 'e_star'],
+    lead: 'Pick ONE crayon. Just one! Draw a whole picture with only that color.',
+    steps: ['Choose one single crayon.', 'Draw a whole picture.', 'No peeking at the other crayons!'],
+    aside: '(The other crayons will be jealous. They will get over it.)',
+    ask: 'Did you make a one-color picture?',
+    tell: ['photo', 'feel'],
+  },
+);
+
+// ---------------- The Music Room (Bonk) ----------------
+// One practice a day. Ten minutes, with a timer. It is always the same quest on purpose:
+// what to practice comes from the real drum teacher, not from the game.
+const PRACTICE_MIN = 10;
+const PRACTICE = {
+  title: 'Drum Practice',
+  lead: `Practice your drums for ${PRACTICE_MIN} minutes. Play the things your teacher showed you!`,
+  steps: ['Get your sticks.', 'Start the timer.', `Play for ${PRACTICE_MIN} minutes!`],
+  played: { q: 'What did you play?', options: [['lesson', 'My lesson stuff', 'e_book'], ['beat', 'A beat', 'e_drum'], ['song', 'A song', 'e_note'], ['fast', 'Fast stuff', 'e_star'], ['slow', 'Slow and careful', 'e_moon'], ['loud', 'LOUD stuff', 'e_laugh']],
+    react: {
+      lesson: ['Your lesson stuff!', 'That is how drummers get good. Bonk knows. Bonk practiced on a pot for 300 years.'],
+      beat: ['A beat! Boom, tap, boom-boom, tap.', 'Bonk felt it in his feet. Bonk is mostly feet.'],
+      song: ['A whole song!', 'The Sparkees want to dance to it. Sparkees dance like popcorn.'],
+      fast: ['Fast stuff!', 'Your sticks were a blur. Bonk blinked and missed it.'],
+      slow: ['Slow and careful!', 'Slow is how you get fast. It is a drummer secret. Do not tell the tubas.'],
+      loud: ['LOUD STUFF!', 'BONK LOVES LOUD. Sorry. Bonk loves loud.'],
+    } },
+  feels: [['fun', 'Happy', 'laugh'], ['proud', 'Proud', 'star'], ['calm', 'Calm', 'cozy'], ['tricky', 'Frustrated', 'sad']],
+  feelReact: {
+    fun: ['Happy! Drums are happy.', 'It is very hard to be sad while going BOOM.'],
+    proud: ['Proud! You should be.', 'Ten whole minutes. Bonk is doing a drum roll for you. Brrrrrrr-BOOM.'],
+    calm: ['Calm. Like a slow, steady beat.', 'Boom... boom... boom... Bonk almost fell asleep. In a good way.'],
+    tricky: ['Frustrated! Drums do that sometimes.', 'The tricky parts get less tricky every single day you play them. That is why you practice. Bonk promises.'],
+  },
+};
+// what she can tell a room she did on her own (one a day per room)
+const FREE = {
+  read: { title: 'My Own Reading', q: 'What did you read, all on your own?', hint: 'Like: I read to my sister', icon: 'e_book', after: ['You did that all on your own?', 'Nobody even asked! That is the most magic kind of reading.'] },
+  art: { title: 'My Own Art', q: 'What did you make, all on your own?', hint: 'Like: I built a castle', icon: 'e_splash', after: ['You made that all on your own?', 'An artist who makes things just because! Dot is sparkling on purpose.'] },
+  food: { title: 'My Own Brave Bite', q: 'What did you try or help with, all on your own?', hint: 'Like: I tried a mushroom', icon: 'e_spoon', after: ['All on your own?', 'Nobody had to ask! Chef Noodle is spinning his hat.'] },
+  music: { title: 'My Own Music', q: 'What music did you make, all on your own?', hint: 'Like: I made up a song', icon: 'e_note', after: ['You made music just because?', 'That is the whole point of music! Bonk is so happy he is vibrating.'] },
+};
+// prizes a grown-up can promise for an Epic Quest
+const EPIC_PRIZES = [['pizza', 'Pizza night', 'e_pizza'], ['sushi', 'Sushi dinner', 'e_sushi'], ['icecream', 'Ice cream trip', 'e_cone'], ['trip', 'A special trip', 'e_ticket'], ['game', 'A new game', 'e_robot'], ['other', 'Something else', 'e_trophy']];
+const EPIC_KINDS = {
+  book: { name: 'Read a chapter book', word: 'chapter', button: 'I read a chapter!', icon: 'e_book', def: 10 },
+  drum: { name: 'Drum practice days', word: 'day', button: null, icon: 'e_drum', def: 7 },
+  custom: { name: 'Something else', word: 'step', button: 'I did one!', icon: 'e_star', def: 5 },
+};
+Object.assign(ITEMS, {
+  kick: { room: 'music', lines: ['A big bass drum!', 'BOOM. It is the heartbeat of the whole band.'] },
+  snare: { room: 'music', lines: ['A snare drum!', 'It goes CRACK. Like a very small thunder.'] },
+  hihat: { room: 'music', lines: ['A hi-hat!', 'Two cymbals that kiss. Tss, tss, tss.'] },
+  toms: { room: 'music', lines: ['Two tom-toms!', 'One says DUM. One says DOOM. They are brothers.'] },
+  crash: { room: 'music', lines: ['A crash cymbal!', 'For the loudest, shiniest part of the song.'] },
+  stool: { room: 'music', lines: ['A drum stool!', 'Drummers call it a throne. Bonk is a king now.'] },
+  shades: { room: 'music', wear: 'shades', lines: ['Sunglasses! For the band.', 'Every Sparkee gets a pair. Now they look extremely cool.'] },
+  discoball: { room: 'music', lines: ['A disco ball!', 'It throws tiny lights everywhere. Like a Sparkee, but round. And a ball.'] },
+  amp: { room: 'music', lines: ['A giant speaker!', 'It makes small sounds big. It makes big sounds ENORMOUS.'] },
+  banner: { room: 'music', lines: ['A band banner!', 'It says THE SPARKEES. The band finally has a name.'] },
+  guitar: { room: 'music', lines: ['A tiny guitar!', 'It has four strings and one of them is yarn.'] },
+  keys: { room: 'music', lines: ['A little piano!', 'Plink, plonk. Some keys are loud. Some keys are shy.'] },
+});

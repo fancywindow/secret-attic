@@ -61,7 +61,7 @@ SCENES.kitchen = {
     if (!save.flags.chefMet) return;
     if (this.presents || save.pending) { await say('noodle', 'Open your present first!'); return; }
     const pick = await openQuestBoard('food');
-    if (!pick) { if (dayDone('food')) await say('noodle', 'All three food quests done today! The stove is having a little nap. New ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('food')) await say('noodle', 'All three food quests done today! The stove is having a little nap. New ones tomorrow.'); return; }
     if (pick === save.active.food) { const r = await openInProgress('food', foodQuest(pick)); if (r === 'done') await this.tellFood(true); return; }
     AU.sfx('chime');
     await acceptAndGo('food', foodQuest(pick));
@@ -486,7 +486,7 @@ const TOWER_BOOK = [170, 188];
   T0.questBook = async function () {
     if (this.presents || save.pending) { await say('pip', '(whispering) Open your present first!'); return; }
     const pick = await openQuestBoard('read');
-    if (!pick) { if (dayDone('read')) await say('greg', 'All three reading quests done today! The quest book is napping. Three new ones tomorrow.'); return; }
+    if (!pick) { if (!boardQuiet() && dayDone('read')) await say('greg', 'All three reading quests done today! The quest book is napping. Three new ones tomorrow.'); return; }
     if (pick === save.active.read) {
       const r = await openInProgress('read', readQuest(pick));
       if (r === 'done') await this.tellRead(true);

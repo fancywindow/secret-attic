@@ -3,7 +3,7 @@
 function migrateSave() {
   if (!Array.isArray(save.books)) save.books = save.book ? [Object.assign({ q: 'animal' }, save.book)] : [];
   if (!save.items) save.items = { library: save.item ? [save.item] : [], studio: [], bath: [] };
-  for (const r of ['library', 'studio', 'bath', 'kitchen', 'tower']) if (!Array.isArray(save.items[r])) save.items[r] = [];
+  for (const r of ['library', 'studio', 'bath', 'kitchen', 'tower', 'music']) if (!Array.isArray(save.items[r])) save.items[r] = [];
   if (!save.active) save.active = {};
   if (!save.doneQ) save.doneQ = { read: save.book ? ['animal'] : [] };
   for (const k of ['read', 'art', 'food']) { if (!(k in save.active)) save.active[k] = null; if (!Array.isArray(save.doneQ[k])) save.doneQ[k] = []; }
@@ -18,6 +18,14 @@ function migrateSave() {
   if (!save.lib) save.lib = { level: 1, build: 0 };
   if (save.daily && !save.daily.food) { save.daily.food = []; save.daily.done.food = []; }
   if (save.pending && !save.pending.at) { save.pending.at = save.pending.room; save.pending.keep = 1; }
+  // the music room, the daily shuffle, free choice, Epic Quests and the grown-ups' log
+  if (!save.seen) save.seen = {};
+  for (const k of ['read', 'art', 'food']) if (!save.seen[k]) save.seen[k] = {};
+  if (save.daily && !save.daily.free) save.daily.free = {};
+  if (!save.practiceDays) save.practiceDays = {};
+  if (!Array.isArray(save.log)) save.log = [];
+  if (!Array.isArray(save.epicDone)) save.epicDone = [];
+  if (save.epic && typeof save.epic !== 'object') save.epic = null;
   persist();
 }
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -41,7 +49,7 @@ function roomOf(kind) { return kind === 'read' && save.lib && save.lib.level >= 
 // arriving in "the library" means the newest level once it is built
 function libraryRoom() { return save.lib && save.lib.level >= 2 ? 'tower' : 'library'; }
 const WHERE_OF = { read: 'bookshelf', art: 'easel', food: 'stove' };
-const HOST_OF = { library: 'greg', studio: 'dot', kitchen: 'noodle', bath: 'bubbles', tower: 'pip' };
+const HOST_OF = { library: 'greg', studio: 'dot', kitchen: 'noodle', bath: 'bubbles', tower: 'pip', music: 'bonk' };
 function artQuest(id) { return ART_QUESTS.find((q) => q.id === id) || ART_QUESTS[0]; }
 function foodQuest(id) { return FOOD_QUESTS.find((q) => q.id === id) || FOOD_QUESTS[0]; }
 function questOf(kind, id) { return kind === 'read' ? readQuest(id) : kind === 'art' ? artQuest(id) : foodQuest(id); }
@@ -49,35 +57,58 @@ function questOf(kind, id) { return kind === 'read' ? readQuest(id) : kind === '
 // ---------------- Today's three quests per room ----------------
 // Each room offers three quests a day. Finish one, or all three; then that room rests until tomorrow.
 const DAILY_N = 3;
-function makeDailySet(kind) {
+// Every day is a new set. Quests that were on the board yesterday (done or not) sit out today,
+// and the ones she has gone longest without seeing come back first. A quest she skipped does
+// come around again, about a week later, so skipping is not a way to make one disappear.
+function makeDailySet(kind, prev) {
   const list = QUEST_LISTS[kind](), done = save.doneQ[kind] || [], set = [];
+  const seen = save.seen[kind] || {}, yesterday = (prev && prev[kind]) || [];
+  // a quest she accepted and has not finished stays (a bedtime book gets told in the morning)
   if (save.active && save.active[kind]) set.push(save.active[kind]);
-  const last = done[done.length - 1];
-  const fresh = (q) => !done.includes(q.id) && !set.includes(q.id);
-  const again = (q) => !set.includes(q.id) && q.id !== 'animal' && q.id !== last;
-  const add = (cands) => { for (const q of cands) { if (set.length >= DAILY_N) break; if (!set.includes(q.id)) set.push(q.id); } };
+  const ok = (q) => !set.includes(q.id) && q.id !== 'animal';
+  // longest-unseen first; never-seen ones before everything; ties in random order
+  const byRest = (qs) => shuffle(qs).sort((a, b) => (seen[a.id] || '').localeCompare(seen[b.id] || ''));
+  // pick from the most-rested part of the pool, shuffled, so the same three do not travel around together
+  const mixed = (qs) => { const r = byRest(qs), n = Math.max(DAILY_N + 2, Math.ceil(r.length * 0.6)); return [...shuffle(r.slice(0, n)), ...r.slice(n)]; };
+  const order = (qs) => [...mixed(qs.filter((q) => ok(q) && !yesterday.includes(q.id))), ...byRest(qs.filter((q) => ok(q) && yesterday.includes(q.id)))];
+  const add = (cands, max = DAILY_N) => { for (const q of cands) { if (set.length >= max) break; if (!set.includes(q.id)) set.push(q.id); } };
   if (kind === 'art') {
-    // at most one big project a day; the rest are quick doodles. New quests first.
+    // at most one big project a day; the rest are quick doodles
     const hasProject = () => set.some((id) => artQuest(id).size === 'project');
     const pool = (size) => list.filter((q) => q.size === size);
-    if (!hasProject()) add([...pool('project').filter(fresh), ...shuffle(pool('project').filter(again))].slice(0, 1));
-    add([...shuffle(pool('doodle').filter(fresh)), ...shuffle(pool('doodle').filter(again))]);
+    if (!hasProject()) add(order(pool('project')).slice(0, 1), set.length + 1);
+    add(order(pool('doodle')));
+    add(order(list));
     // the family tree comes first for a brand-new studio
     if (!done.includes('family') && !set.includes('family')) set[0] = 'family';
     return set;
   }
-  add(shuffle(list.filter(fresh)));
-  add(shuffle(list.filter(again)));
+  add(order(list));
   return set;
 }
 function daily() {
   const k = todayKey();
-  if (!save.daily || save.daily.date !== k) { save.daily = { date: k, read: makeDailySet('read'), art: makeDailySet('art'), food: makeDailySet('food'), done: { read: [], art: [], food: [] } }; persist(); }
+  if (!save.daily || save.daily.date !== k) {
+    const prev = save.daily;
+    // remember when each quest was last on the board
+    if (prev) for (const kind of ['read', 'art', 'food']) for (const id of prev[kind] || []) save.seen[kind][id] = prev.date;
+    save.daily = { date: k, read: makeDailySet('read', prev), art: makeDailySet('art', prev), food: makeDailySet('food', prev), done: { read: [], art: [], food: [] }, free: {} };
+    persist();
+  }
   return save.daily;
 }
 function dayOpen(kind) { const d = daily(); return d[kind].filter((id) => !d.done[kind].includes(id)); }
 function dayDone(kind) { return dayOpen(kind).length === 0; }
-function markDayDone(kind, id) { const d = daily(); if (d[kind].includes(id) && !d.done[kind].includes(id)) d.done[kind].push(id); }
+function markDayDone(kind, id) {
+  const d = daily();
+  if (d[kind].includes(id) && !d.done[kind].includes(id)) d.done[kind].push(id);
+  logDone(kind, questOf(kind, id).title);
+}
+// a short diary for the grown-ups' page: what she did and when
+function logDone(kind, text) {
+  save.log.push({ d: todayKey(), k: kind, t: String(text).slice(0, 140) });
+  if (save.log.length > 300) save.log.splice(0, save.log.length - 300);
+}
 // what the room's helper says after a quest: how many are left today
 function leftLines(kind) {
   const n = dayOpen(kind).length, where = WHERE_OF[kind];
@@ -100,6 +131,7 @@ const ROOMS = {
   studio: { name: 'The Art Studio', open: () => !!save.flags.hatch },
   bath: { name: 'The Bathroom', open: () => !!save.flags.hatch },
   kitchen: { name: 'The Kitchen', open: () => !!save.flags.kitchenKey },
+  music: { name: 'The Music Room', open: () => save.stage === 'done' },
 };
 function roomProgress(room) {
   const pool = ROOM_POOL(room);

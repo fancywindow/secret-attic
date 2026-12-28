@@ -522,7 +522,7 @@ SCENES.library = {
         if (c === 0) return this.toTower();
       }
       const pick = await openQuestBoard('read');
-      if (!pick) { if (dayDone('read')) await say('greg', 'All three quests done today! The bookshelf is napping. Three new quests tomorrow.'); return; }
+      if (!pick) { if (!boardQuiet() && dayDone('read')) await say('greg', 'All three quests done today! The bookshelf is napping. Three new quests tomorrow.'); return; }
       if (pick === save.active.read) {
         const r = await openInProgress('read', readQuest(pick));
         if (r === 'done') await this.tellRead(true);

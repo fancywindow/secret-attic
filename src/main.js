@@ -7,11 +7,21 @@ function updateHud(newQuest) {
   if (newQuest) { q.classList.remove('pulse'); void q.offsetWidth; q.classList.add('pulse'); }
   $('#hMusic').classList.toggle('off', !AU.musicOn);
   $('#hMap').hidden = save.stage !== 'done';
+  // the gold button: an Epic Quest from a grown-up (or the trophies from old ones)
+  const e = save.epic, he = $('#hEpic');
+  he.hidden = save.stage !== 'done' || !(e || (save.epicDone || []).length);
+  he.classList.toggle('glow', !!e && (e.state === 'won' || !e.seen || e.n >= e.total));
 }
 function mountHud() {
   $('#hQuest').append(pixImg(ICONS.scroll, 1, 'hicon'));
   $('#hMusic').append(pixImg(ICONS.note, 1, 'hicon'));
   $('#hMap').append(pixImg(ICONS.e_map, 1, 'hicon'));
+  $('#hEpic').append(pixImg(ICONS.e_trophy, 1, 'hicon'));
+  $('#hEpic').addEventListener('click', () => {
+    if (isBusy() || Dlg.active || Modal.open || scene === SCENES.title) return;
+    AU.sfx('page');
+    openEpic();
+  });
   $('#hMap').addEventListener('click', async () => {
     if (isBusy() || Dlg.active || Modal.open || scene === SCENES.title) return;
     AU.sfx('page');
@@ -25,6 +35,7 @@ function mountHud() {
     if (!list.length) return;
     const pick = list.length === 1 ? list[0] : await openQuestChooser(list);
     if (!pick) return;
+    if (pick.kind === 'music') return goTell('music');
     const r = await openInProgress(pick.kind, pick.q);
     if (r === 'done') goTell(pick.kind);
     else if (r === 'working') goWorking();
@@ -76,11 +87,18 @@ function activeQuests() {
   if (save.active && save.active.read) out.push({ kind: 'read', q: readQuest(save.active.read) });
   if (save.active && save.active.art) out.push({ kind: 'art', q: artQuest(save.active.art) });
   if (save.active && save.active.food) out.push({ kind: 'food', q: foodQuest(save.active.food) });
+  // a practice timer that is running (or has rung) counts as a quest in progress
+  if (!practicedToday() && practiceLeft() !== null) out.push({ kind: 'music', q: PRACTICE });
   return out;
 }
 // "I did it!" from the quest scroll: go to the right room and start telling
 const TELL_SPOT = { read: [134, 186], art: [144, 186], food: [150, 186] };
 async function goTell(kind) {
+  if (kind === 'music') {
+    if (scene === SCENES.music) return runHotspot({ stand: [208, 184], face: 1, act: () => scene.stand() });
+    await fadeOut(400);
+    return goScene('music', { tell: 'music' });
+  }
   const room = roomOf(kind);
   if (save.stage === 'quest') {
     if (scene !== SCENES.library) { await fadeOut(400); goScene('library'); return; }
@@ -114,16 +132,26 @@ async function openQuestBoard(kind) {
   const dots = h('div', { class: 'bprog' }, ids.map((_, i) => h('i', { class: i < n ? 'on' : '' })), h('span', {}, n >= ids.length ? 'All done for today! New quests tomorrow.' : `${n} of ${ids.length} done today`));
   const x = h('button', { class: 'ghostbtn', type: 'button' }, 'Close');
   x.addEventListener('click', () => { AU.sfx('tap'); Modal.close(null); });
-  const node = card('board ' + kind, h('div', { class: 'qkicker' }, `Today's quests from the ${WHERE_OF[kind]}`), row, dots, x);
+  // one "my own idea" a day: something she did by herself that fits this room
+  let own = null;
+  if (save.stage === 'done') {
+    if (d.free[kind]) own = h('div', { class: 'bown used' }, '✓ You told us your own idea today!');
+    else { own = h('button', { class: 'bown', type: 'button' }, pixImg(ICONS.e_pencil, 0.7), 'I did something else, all on my own!'); own.addEventListener('click', () => { AU.sfx('page'); Modal.close('__own'); }); }
+  }
+  const node = card('board ' + kind, h('div', { class: 'qkicker' }, `Today's quests from the ${WHERE_OF[kind]}`), row, dots, own, x);
   AU.sfx('page');
-  return Modal.show(node, 'dim');
+  const pick = await Modal.show(node, 'dim');
+  if (pick !== '__own') return pick;
+  BOARD_QUIET = true;
+  await freeChoice(kind);
+  return null;
 }
 async function openQuestChooser(list) {
   const node = card('chooser', h('div', { class: 'ptitle' }, 'Which quest?'));
   const row = h('div', { class: 'chrow' });
   for (const it of list) {
-    const ic = { read: ICONS.openbook, art: ICONS.e_splash, food: ICONS.e_spoon }[it.kind];
-    const b = h('button', { class: 'chbtn', type: 'button' }, pixImg(ic, 1.4), h('span', { class: 'chk' }, `From the ${WHERE_OF[it.kind]}`), h('span', { class: 'cht' }, it.q.title));
+    const ic = { read: ICONS.openbook, art: ICONS.e_splash, food: ICONS.e_spoon, music: ICONS.e_drum }[it.kind];
+    const b = h('button', { class: 'chbtn', type: 'button' }, pixImg(ic, 1.4), h('span', { class: 'chk' }, `From the ${WHERE_OF[it.kind] || 'music stand'}`), h('span', { class: 'cht' }, it.q.title));
     b.addEventListener('click', () => { AU.sfx('tap'); Modal.close(it); });
     row.append(b);
   }
@@ -425,6 +453,7 @@ function boot() {
   for (const [k] of ANIMALS) ICONS['a_' + k] = animalIcon(k);
   makeIcons2();
   makeIcons3();
+  makeIcons4();
   zoe.rebuild();
   mountHud();
   layout();
@@ -433,7 +462,7 @@ function boot() {
   $('#bNew').addEventListener('click', (e) => { e.stopPropagation(); $('#confirm').hidden = false; $('#tbtns').hidden = true; });
   $('#bYes').addEventListener('click', (e) => { e.stopPropagation(); wipeSave(); migrateSave(); for (const k in BG) if (k.startsWith('forest')) delete BG[k]; $('#tbtns').hidden = false; begin(); });
   $('#bNo').addEventListener('click', (e) => { e.stopPropagation(); $('#confirm').hidden = true; $('#tbtns').hidden = false; });
-  $('#bGrown').addEventListener('click', (e) => { e.stopPropagation(); AU.init(); openGrownups(); });
+  $('#bGrown').addEventListener('click', (e) => { e.stopPropagation(); AU.init(); openGrownMenu(); });
   $('#bAnyway').addEventListener('click', () => { playAnyway = true; layout(); });
   document.addEventListener('visibilitychange', () => {
     if (!AU.ctx) return;

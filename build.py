@@ -4,7 +4,7 @@ import pathlib
 root = pathlib.Path(__file__).parent
 src = root / 'src'
 import base64
-FILES = ['sprites.js', 'engine.js', 'world.js', 'art.js', 'art2.js', 'art3.js', 'quests.js', 'flow.js', 'scenes.js', 'scenes2.js', 'scenes3.js', 'main.js', 'main2.js']
+FILES = ['sprites.js', 'engine.js', 'world.js', 'art.js', 'art2.js', 'art3.js', 'quests.js', 'flow.js', 'scenes.js', 'scenes2.js', 'scenes3.js', 'art4.js', 'scenes4.js', 'main.js', 'main2.js', 'main3.js']
 js = '\n'.join((src / f).read_text() for f in FILES if (src / f).exists())
 # fonts are embedded so the game works offline and never waits on a font server
 def face(family, file, weight):
