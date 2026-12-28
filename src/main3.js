@@ -103,7 +103,7 @@ async function freeChoice(kind) {
 // ---------------- Epic Quests ----------------
 // A grown-up sets one up (title, how many chapters or days, and a real-world prize).
 // save.epic = { id, kind, title, prize, picon, total, n, days, startedAt, state: 'active' | 'won', seen, log: [] }
-function epicDaysLeft(e) { return e.days ? Math.ceil((e.startedAt + e.days * 86400e3 - Date.now()) / 86400e3) : null; }
+function epicDaysLeft(e) { return e.days ? Math.ceil((e.startedAt + e.days * 86400e3 - qaNow().getTime()) / 86400e3) : null; }
 function epicStepUp(e) {
   e.n = Math.min(e.total, e.n + 1); e.log.push(todayKey());
   logDone('epic', `${e.title}: ${EPIC_KINDS[e.kind].word} ${e.n} of ${e.total}`);

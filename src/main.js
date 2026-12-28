@@ -447,6 +447,7 @@ function begin() {
 }
 function boot() {
   loadSave();
+  if (QA) qaBoot();
   migrateSave();
   AU.musicOn = save.musicOn !== false;
   makeIcons();
@@ -456,6 +457,8 @@ function boot() {
   makeIcons4();
   zoe.rebuild();
   mountHud();
+  if (QA) qaMount();
+  $('#ver').textContent = `Build ${BUILD}` + (QA ? ' · QA mode (test game)' : '');
   layout();
   $('#bStart').addEventListener('click', (e) => { e.stopPropagation(); begin(); });
   $('#title').addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) { AU.init(); } });

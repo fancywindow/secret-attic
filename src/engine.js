@@ -139,7 +139,9 @@ function drab(r, g, b) {
 }
 
 // ===================== Save =====================
-const SAVE_KEY = 'secretAttic.v1';
+// QA mode (?qa in the address) plays in its own save, so testing never touches the real game. See qa.js.
+const QA = /[?&]qa\b/.test(location.search);
+const SAVE_KEY = QA ? 'secretAttic.qa' : 'secretAttic.v1';
 const save = { stage: 'new', look: { skin: 0, hair: 0, hairColor: 0, shirt: 0 }, name: null, book: null, item: null, seenMirror: false };
 function loadSave() {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (s && typeof s === 'object') Object.assign(save, s); } catch (e) { /* storage unavailable */ }
