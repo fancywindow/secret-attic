@@ -29,9 +29,11 @@ function migrateSave() {
   persist();
 }
 const pad2 = (n) => String(n).padStart(2, '0');
-function todayKey(d = new Date()) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+// the game's clock: the real one, unless QA mode has skipped ahead some days
+function qaNow() { return new Date(Date.now() + (QA ? (save.qaDays || 0) : 0) * 86400e3); }
+function todayKey(d = qaNow()) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
 // brushing counts once in the morning and once at night; 3pm is the line
-function slotNow(d = new Date()) { return d.getHours() < 15 ? 'am' : 'pm'; }
+function slotNow(d = qaNow()) { return d.getHours() < 15 ? 'am' : 'pm'; }
 function todayRoutines() { return save.routines[todayKey()] || {}; }
 function markRoutine(key) {
   const k = todayKey();
